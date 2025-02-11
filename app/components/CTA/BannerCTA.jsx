@@ -22,7 +22,7 @@ export default function BannerCTA({ h2, link, text, bStyle, blank = false }) {
           CTA={text}
           link={link}
           blank={blank}
-          style={`bg-transparent border border-white hover:bg-oxfordBlue dark:hover:bg-blueGray`}
+          style={`bg-transparent border font-black border-white hover:bg-oxfordBlue dark:hover:bg-blueGray`}
         />
       </section>
     </section>

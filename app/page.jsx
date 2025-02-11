@@ -1,5 +1,6 @@
 import BannerCTA from "./components/CTA/BannerCTA";
 import HeroComponent from "./components/Hero/HeroComponent";
+import ImpactSection from "./components/Impact/ImpactSection";
 import TiaCertification from "./components/Intro/TiaCertification";
 import ServicesSection from "./components/Services/SevicesSection";
 
@@ -19,6 +20,11 @@ export default function Home() {
         h2={`Searching for nationwide transportation solutions`}
         text={"Get a Quote"}
         link={"/contact"}
+      />
+      <ImpactSection
+        h2={`Our Impact`}
+        p={`Smarter and reliable delivery makes a difference. 
+See our impact in numbers.`}
       />
     </section>
   );
