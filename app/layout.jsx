@@ -43,6 +43,21 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <ThemeModeScript />
+        <link
+          rel="icon"
+          type="image/png"
+          href="/icons/favicon-48x48.png"
+          sizes="48x48"
+        />
+        <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+        <link rel="shortcut icon" href="/icons/favicon.ico" />
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href="/icons/apple-touch-icon.png"
+        />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body className={lato.variable}>
         <Navigation CTA={{ text: "Get a Quote", link: "/quote" }} />
