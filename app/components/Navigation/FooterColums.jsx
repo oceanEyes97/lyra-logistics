@@ -1,0 +1,60 @@
+import Link from "next/link";
+import MotionDiv from "../Animations/MotionDiv";
+
+const navigationLinks = [
+  { title: "Home", href: "/" },
+  { title: "About us", href: "/about" },
+  { title: "Services", href: "/services" },
+  { title: "Shippers", href: "/shippers" },
+  { title: "Carriers", href: "/carriers" },
+  { title: "Contact us", href: "/contact" },
+  { title: "Get a Quote", href: "/quote" },
+];
+
+export default function FooterColumns() {
+  return (
+    <section className="mx-auto grid w-full max-w-5xl grid-cols-1 justify-items-center gap-12 font-lato md:grid-cols-2 md:px-10">
+      {/* Contact Section */}
+      <section className="text-center md:text-left">
+        <h3 className="mb-6 text-base text-white">Contact us!</h3>
+        <section className="space-y-4 text-sm text-white">
+          <section>
+            <Link
+              href="tel:+12248032959"
+              className="text-orangeWeb hover:text-blueGray"
+            >
+              <MotionDiv>+1 224-803-2959</MotionDiv>
+            </Link>
+          </section>
+          <section>
+            <Link
+              href="mailto:partnerships@lyralogistics.com"
+              className="text-orangeWeb hover:text-blueGray"
+            >
+              <MotionDiv>partnerships@lyralogistics.com</MotionDiv>
+            </Link>
+          </section>
+          <section>
+            <p>345 E Wacker Drive</p>
+            <p>Chicago, Illinois 60601</p>
+          </section>
+        </section>
+      </section>
+
+      {/* Navigation Links */}
+      <section>
+        <section className="grid grid-cols-1 gap-4 text-sm">
+          {navigationLinks.map((link) => (
+            <Link
+              key={link.title}
+              href={link.href}
+              className="text-white transition-colors hover:text-orangeWeb"
+            >
+              {link.title}
+            </Link>
+          ))}
+        </section>
+      </section>
+    </section>
+  );
+}
