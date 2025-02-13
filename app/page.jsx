@@ -1,4 +1,5 @@
 import BannerCTA from "./components/CTA/BannerCTA";
+import ContactFormSection from "./components/Forms/ContactFormSection";
 import HeroComponent from "./components/Hero/HeroComponent";
 import ImpactSection from "./components/Impact/ImpactSection";
 import TiaCertification from "./components/Intro/TiaCertification";
@@ -26,6 +27,7 @@ export default function Home() {
         p={`Smarter and reliable delivery makes a difference. 
 See our impact in numbers.`}
       />
+      <ContactFormSection h3={`Contact Us`} />
     </section>
   );
 }

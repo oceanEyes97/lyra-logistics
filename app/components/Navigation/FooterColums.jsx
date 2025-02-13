@@ -1,108 +1,59 @@
-"use client";
 import Link from "next/link";
-import { FooterTitle } from "flowbite-react";
 import MotionDiv from "../Animations/MotionDiv";
+
+const navigationLinks = [
+  { title: "Home", href: "/" },
+  { title: "About us", href: "/about" },
+  { title: "Services", href: "/services" },
+  { title: "Shippers", href: "/shippers" },
+  { title: "Carriers", href: "/carriers" },
+  { title: "Contact us", href: "/contact" },
+  { title: "Get a Quote", href: "/quote" },
+];
 
 export default function FooterColumns() {
   return (
-    <section className="grid grid-cols-3 gap-8 md:place-items-center">
-      {/* About Section */}
-      <section>
-        <FooterTitle
-          className="font-merriweather font-bold normal-case text-pantoneOrange"
-          title="Peoria"
-        />
-        <ul className="text-base">
-          {[
-            {
-              title: "Home",
-              href: "/",
-            },
-            {
-              title: "About",
-              href: "/about",
-            },
-
-            {
-              title: "Contact",
-              href: "/contact",
-            },
-          ].map((item, index) => (
-            <li key={index} className="my-2">
-              <Link
-                href={item.href}
-                className="text-white hover:text-pantoneOrange"
-                aria-label={item.title}
-              >
-                <MotionDiv>{item.title}</MotionDiv>
-              </Link>
-            </li>
-          ))}
-        </ul>
+    <section className="mx-auto grid w-full max-w-5xl grid-cols-1 justify-items-center gap-12 font-lato md:grid-cols-2 md:px-10">
+      {/* Contact Section */}
+      <section className="text-center md:text-left">
+        <h3 className="mb-6 text-base text-white">Contact us!</h3>
+        <section className="space-y-4 text-sm text-white">
+          <section>
+            <Link
+              href="tel:+12248032959"
+              className="text-orangeWeb hover:text-blueGray"
+            >
+              <MotionDiv>+1 224-803-2959</MotionDiv>
+            </Link>
+          </section>
+          <section>
+            <Link
+              href="mailto:partnerships@lyralogistics.com"
+              className="text-orangeWeb hover:text-blueGray"
+            >
+              <MotionDiv>partnerships@lyralogistics.com</MotionDiv>
+            </Link>
+          </section>
+          <section>
+            <p>345 E Wacker Drive</p>
+            <p>Chicago, Illinois 60601</p>
+          </section>
+        </section>
       </section>
 
-      {/* Servies Section */}
+      {/* Navigation Links */}
       <section>
-        <FooterTitle
-          className="font-merriweather font-bold normal-case text-pantoneOrange"
-          title="Services"
-        />
-        <ul className="text-base">
-          {[
-            {
-              title: "Truck Repair",
-              href: "/services#truck-repair",
-            },
-            {
-              title: "Trailer Repair",
-              href: "/services#trailer-repair",
-            },
-            {
-              title: "Additional services",
-              href: "/services#additional-services",
-            },
-          ].map((item, index) => (
-            <li key={index} className="my-2">
-              <Link
-                href={item.href}
-                className="text-white hover:text-pantoneOrange"
-                aria-label={item.title}
-              >
-                <MotionDiv>{item.title}</MotionDiv>
-              </Link>
-            </li>
+        <section className="grid grid-cols-1 gap-4 text-sm">
+          {navigationLinks.map((link) => (
+            <Link
+              key={link.title}
+              href={link.href}
+              className="text-white transition-colors hover:text-orangeWeb"
+            >
+              {link.title}
+            </Link>
           ))}
-        </ul>
-      </section>
-
-      {/* Legal Section */}
-      <section className="md:hidden">
-        <FooterTitle
-          className="font-merriweather font-bold normal-case text-pantoneOrange"
-          title={`Legal`}
-        />
-        <ul className="text-base">
-          {[
-            {
-              title: "Privacy Policy",
-              href: "/en/privacy-policy",
-            },
-            {
-              title: "Terms of Service",
-              href: "/en/terms-of-service",
-            },
-          ].map((item, index) => (
-            <li key={index} className="my-2">
-              <Link
-                href={item.href}
-                className="text-white hover:text-pantoneOrange"
-                aria-label={item.title}
-              >
-                <MotionDiv>{item.title}</MotionDiv>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        </section>
       </section>
     </section>
   );

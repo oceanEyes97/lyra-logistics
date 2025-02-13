@@ -9,7 +9,7 @@ const customTheme = {
   },
   indicators: {
     base: "h-4 w-4 rounded-full lg:hidden",
-    active: { off: "bg-gray-300 hover:bg-gray-500", on: "bg-orangeWeb" },
+    active: { off: "bg-blueGray hover:bg-skyBlue", on: "bg-orangeWeb" },
     wrapper: "absolute -bottom-9 left-1/2 flex -translate-x-1/2 space-x-3",
   },
   scrollContainer: {

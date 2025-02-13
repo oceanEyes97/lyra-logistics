@@ -2,6 +2,7 @@ import { Lato } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "./components/Navigation/Navigation";
 import { ThemeModeScript } from "flowbite-react";
+import FooterComponent from "./components/Navigation/FooterComponent";
 
 export const metadata = {
   title: {
@@ -46,6 +47,7 @@ export default function RootLayout({ children }) {
       <body className={lato.variable}>
         <Navigation CTA={{ text: "Get a Quote", link: "/quote" }} />
         <main>{children}</main>
+        <FooterComponent />
       </body>
     </html>
   );

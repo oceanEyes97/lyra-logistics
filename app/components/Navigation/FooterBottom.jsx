@@ -1,69 +1,64 @@
 import Link from "next/link";
-import { FooterCopyright, FooterDivider, FooterIcon } from "flowbite-react";
-import { RiInstagramFill, RiFacebookFill, RiMailFill } from "react-icons/ri";
+import { BiLogoInstagram } from "react-icons/bi";
+import { TiSocialLinkedin } from "react-icons/ti";
 import MotionDiv from "../Animations/MotionDiv";
+import { FooterCopyright } from "flowbite-react";
 
 export default function FooterBottom() {
   return (
-    <>
-      {/* Divider */}
-      <FooterDivider className="h-[2px] rounded-sm border-none bg-pantoneOrange" />
-
-      {/* Bottom Section */}
-      <div className="flex flex-row items-center justify-between md:flex-row">
-        {/* Copyright */}
-        <FooterCopyright
-          className="pr-8 font-merriweather text-sm font-light text-pantoneOrange hover:text-white"
-          href="https://peoriatruck.com"
-          by="Peoria Truck-Trailer Repair ™"
-          year={2025}
-        />
-
-        {/* Legal Links (Only on Tablet & Larger Screens) */}
-        <ul className="hidden space-x-6 text-base md:flex">
-          <li>
-            <Link
-              href={"/privacy-policy"}
-              className="font-merriweather text-sm font-normal text-pantoneOrange hover:text-white"
-            >
-              <MotionDiv>{"Privacy Policy"}</MotionDiv>
-            </Link>
-          </li>
-          <li>
-            <Link
-              href={"/terms-of-service"}
-              className="font-merriweather text-sm font-normal text-pantoneOrange hover:text-white"
-            >
-              <MotionDiv>{"Terms of Service"}</MotionDiv>
-            </Link>
-          </li>
-        </ul>
-
-        {/* Social Icons */}
-        <div className="flex space-x-3">
-          <FooterIcon
-            target="_blank"
-            ariaLabel="Peoria Instagram"
-            href="https://www.instagram.com/peoriatruck/"
-            icon={RiInstagramFill}
-            className="text-pantoneOrange hover:text-white"
+    <section className="mt-12 w-full pt-8">
+      <section className="grid grid-cols-1 justify-items-center gap-4 font-lato md:mx-auto md:max-w-6xl md:grid-cols-4">
+        <section>
+          <Link
+            href="/privacy-policy"
+            className="text-sm text-white hover:text-orangeWeb"
+          >
+            <MotionDiv>Privacy Policy</MotionDiv>
+          </Link>
+        </section>
+        <section>
+          <FooterCopyright
+            className="text-white hover:text-orangeWeb dark:text-white dark:hover:text-orangeWeb"
+            href="/"
+            by="Lyra Logistics™"
+            year={2024}
           />
-          <FooterIcon
+        </section>
+        <section>
+          <Link
+            href="/terms-of-service"
+            className="text-sm text-white hover:text-orangeWeb"
+          >
+            <MotionDiv>Terms and Conditions</MotionDiv>
+          </Link>
+        </section>
+
+        <section className="flex items-center gap-4">
+          <Link
+            href="https://www.instagram.com/lyra.logistics"
             target="_blank"
-            ariaLabel="Peoria Facebook"
-            href="https://www.facebook.com/profile.php?id=61559101894053&mibextid=ZbWKwL"
-            icon={RiFacebookFill}
-            className="text-pantoneOrange hover:text-white"
-          />
-          <FooterIcon
+            rel="noopener noreferrer"
+            className="text-white hover:text-orangeWeb"
+          >
+            <MotionDiv>
+              <BiLogoInstagram className="text-blueGray" size={30} />
+            </MotionDiv>
+          </Link>
+          <Link
+            href="https://www.linkedin.com/company/lyra-logistics-inc"
             target="_blank"
-            ariaLabel="Peoria Mail"
-            href="mailto:info@peoriatruck.com"
-            icon={RiMailFill}
-            className="text-pantoneOrange hover:text-white"
-          />
-        </div>
-      </div>
-    </>
+            rel="noopener noreferrer"
+            className="text-white hover:text-orangeWeb"
+          >
+            <MotionDiv>
+              <TiSocialLinkedin
+                className="rounded-[4px] border-2 border-blueGray text-blueGray"
+                size={25}
+              />
+            </MotionDiv>
+          </Link>
+        </section>
+      </section>
+    </section>
   );
 }
