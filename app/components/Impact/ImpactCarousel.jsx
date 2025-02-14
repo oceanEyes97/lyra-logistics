@@ -13,7 +13,7 @@ const customTheme = {
     wrapper: "absolute -bottom-9 left-1/2 flex -translate-x-1/2 space-x-3",
   },
   scrollContainer: {
-    base: "flex h-full snap-mandatory overflow-y-hidden overflow-x-scroll scroll-smooth",
+    base: "flex h-full snap-mandatory overflow-y-hidden overflow-x-scroll scroll-smooth touch-pan-x",
     snap: "snap-x",
   },
 };
