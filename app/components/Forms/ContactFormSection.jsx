@@ -43,6 +43,7 @@ const customTextareaTheme = {
 const ContactFormSection = () => {
   const [formData, setFormData] = useState({
     name: "",
+    phoneNumber: "",
     email: "",
     company: "",
     message: "",
@@ -152,6 +153,7 @@ const ContactFormSection = () => {
           <ul>
             <li><strong>Name:</strong> ${formData.name}</li>
             <li><strong>Email:</strong> <a href="mailto:${formData.email}">${formData.email}</a></li>
+            <li><strong>Phone:</strong> <a href="tel:${formData.phoneNumber}">${formData.phoneNumber}</a></li>
             <li><strong>Company:</strong> ${formData.company}</li>
             <li><strong>Message:</strong> ${formData.message}</li>
           </ul>
@@ -208,7 +210,7 @@ const ContactFormSection = () => {
 
       // Save the contact form data to Firestore in the "mail" collection
       await createDocument("mail", {
-        to: ["info@lyralogistics.com"],
+        to: ["supportit@wersirius.com"],
         message: {
           subject: "New Message - Contact Form",
           html: generateEmailContent(formData),
@@ -225,6 +227,7 @@ const ContactFormSection = () => {
       if (formData.acceptMarketing) {
         await createDocument("marketingConsents", {
           name: formData.name,
+          phoneNumber: formData.phoneNumber,
           email: formData.email,
           company: formData.company,
           consentGivenAt: createdAt,
@@ -248,6 +251,7 @@ const ContactFormSection = () => {
       });
       setFormData({
         name: "",
+        phoneNumber: "",
         email: "",
         message: "",
         acceptTerms: false,
@@ -275,10 +279,13 @@ const ContactFormSection = () => {
 
   const isFormValid = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^\+?\d{10,15}$/;
 
     return (
       formData.name &&
       formData.company &&
+      formData.phoneNumber &&
+      phoneRegex.test(formData.phoneNumber) &&
       formData.email &&
       emailRegex.test(formData.email) &&
       formData.message
@@ -339,6 +346,22 @@ const ContactFormSection = () => {
               type="email"
               placeholder="Enter your email"
               value={formData.email || ""}
+              onChange={handleChange}
+              theme={customTextInputTheme}
+              className={`${reqFields ? "rounded-lg border border-conquellcot" : ""}`}
+            />
+          </div>
+          <div>
+            <Label
+              htmlFor="phoneNumber"
+              value="Phone"
+              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-oxfordBlue"
+            />
+            <TextInput
+              id="phoneNumber"
+              type="tel"
+              placeholder="Enter your phone number"
+              value={formData.phoneNumber || ""}
               onChange={handleChange}
               theme={customTextInputTheme}
               className={`${reqFields ? "rounded-lg border border-conquellcot" : ""}`}

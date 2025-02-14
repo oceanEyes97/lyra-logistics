@@ -15,6 +15,7 @@ export default function HeroComponent({ h1, h2 }) {
           mobileSrc="/Backgrounds/hero-image-mobile.webp"
           desktopSrc="/Backgrounds/hero-image-desktop.webp"
           alt="Hero Image"
+          blur={`blur-[7px] md:blur-md`}
         />
         {/* Hero Text */}
         <section className="relative z-20 flex h-full flex-col items-center justify-center px-4 text-center text-oxfordBlue md:px-0 md:pt-0">
