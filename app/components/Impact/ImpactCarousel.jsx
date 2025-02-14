@@ -21,7 +21,12 @@ const customTheme = {
 export default function ImpactCarousel({ impactData }) {
   return (
     <div className="h-[300px]">
-      <Carousel theme={customTheme} slide={false}>
+      <Carousel
+        theme={customTheme}
+        slide={true}
+        slideInterval={5000}
+        draggable={true}
+      >
         {impactData.map((item, index) => (
           <div
             key={index}

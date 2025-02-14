@@ -38,7 +38,7 @@ export default function ImpactSection({ h2, p }) {
         </p>
       </div>
 
-      <div className="mt-12 hidden grid-cols-1 gap-12 text-center sm:grid-cols-2 lg:grid lg:grid-cols-3">
+      <div className="mt-12 hidden gap-12 text-center lg:grid lg:grid-cols-3">
         {impactData.map((item, index) => (
           <ImpactCard
             key={index}

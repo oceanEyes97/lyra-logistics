@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
-export default function ResponsiveImage({ mobileSrc, desktopSrc, alt }) {
+export default function ResponsiveImage({ mobileSrc, desktopSrc, alt, blur }) {
   const [isMobile, setIsMobile] = useState(false);
 
   // Detect screen size on client-side
@@ -32,7 +32,7 @@ export default function ResponsiveImage({ mobileSrc, desktopSrc, alt }) {
         alt={alt}
         fill={true} // Makes the image fill the container
         priority={true} // Preload for better LCP
-        className="object-cover object-right blur-[7px] md:object-center md:blur-md"
+        className={`object-cover object-right md:object-center ${blur}`}
       />
     </div>
   );
