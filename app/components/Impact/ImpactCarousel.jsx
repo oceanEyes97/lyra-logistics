@@ -25,6 +25,7 @@ export default function ImpactCarousel({ impactData }) {
         theme={customTheme}
         slide={true}
         slideInterval={5000}
+        pauseOnHover={true}
         draggable={true}
       >
         {impactData.map((item, index) => (
