@@ -1,6 +1,5 @@
 import Image from "next/image";
 import AnimatedHeading from "../Animations/AnimatedHeading";
-import ButtonCTAInverse from "../CTA/ButtonCTAInverse";
 
 export default function ServicesCard({ service }) {
   return (
