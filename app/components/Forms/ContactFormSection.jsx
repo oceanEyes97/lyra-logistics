@@ -327,6 +327,7 @@ const ContactFormSection = () => {
             <TextInput
               id="name"
               type="text"
+              autoComplete="true"
               placeholder="Enter your name"
               value={formData.name || ""}
               onChange={handleChange}
@@ -344,6 +345,7 @@ const ContactFormSection = () => {
             <TextInput
               id="email"
               type="email"
+              autoComplete="true"
               placeholder="Enter your email"
               value={formData.email || ""}
               onChange={handleChange}
@@ -377,6 +379,7 @@ const ContactFormSection = () => {
             <TextInput
               id="company"
               type="text"
+              autoComplete="true"
               placeholder="Enter your company name"
               value={formData.company || ""}
               onChange={handleChange}
