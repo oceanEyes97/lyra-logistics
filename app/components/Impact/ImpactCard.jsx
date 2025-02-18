@@ -1,4 +1,4 @@
-import AnimatedCounter from "../Animations/AnimatedConter";
+import AnimatedCounter from "../Animations/AnimatedCounter";
 
 export default function ImpactCard({ value, description }) {
   return (
