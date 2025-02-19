@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 
-export default function AnimatedCounter({ value, duration = 2 }) {
+export default function AnimatedCounter({ value, duration = 2, style }) {
   const [count, setCount] = useState(0);
   const { ref, inView } = useInView({ triggerOnce: true });
 
@@ -31,10 +31,7 @@ export default function AnimatedCounter({ value, duration = 2 }) {
   }, [inView, value, duration]);
 
   return (
-    <span
-      ref={ref}
-      className="font-lato text-h3 font-bold text-oxfordBlue dark:text-orangeWeb xl:text-h2"
-    >
+    <span ref={ref} className={`font-lato ${style}`}>
       {count.toLocaleString(undefined, {
         minimumFractionDigits: value.includes(".") ? 1 : 0,
         maximumFractionDigits: value.includes(".") ? 1 : 0,
