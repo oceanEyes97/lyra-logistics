@@ -43,7 +43,7 @@ export default function FooterColumns() {
 
       {/* Navigation Links */}
       <section>
-        <section className="grid grid-cols-1 gap-4 text-sm">
+        <section className="grid grid-cols-1 gap-4 text-center text-sm md:text-left">
           {navigationLinks.map((link) => (
             <Link
               key={link.title}
