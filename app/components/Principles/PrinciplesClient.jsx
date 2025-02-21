@@ -4,6 +4,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { usePrinciplesCarousel } from "../hooks/usePrinciplesCarousel";
 import { motion, AnimatePresence } from "motion/react";
+import AnimatedHeading from "../Animations/AnimatedHeading";
 
 export function PrinciplesClient({ principles }) {
   const { selected, setSelected, emblaRef, scrollToIndex } =
@@ -16,7 +17,9 @@ export function PrinciplesClient({ principles }) {
         <section className="mx-auto grid grid-cols-2 gap-8">
           {/* Left Content */}
           <section className="max-w-sm space-y-16 xl:max-w-lg">
-            <h2 className="text-h2 font-black text-orangeWeb">The Lyra Way</h2>
+            <h2 className="text-h2 font-black text-orangeWeb">
+              <AnimatedHeading>The Lyra Way</AnimatedHeading>
+            </h2>
             <AnimatePresence mode="wait">
               <motion.div
                 key={selected.title}
@@ -87,7 +90,7 @@ export function PrinciplesClient({ principles }) {
       {/* Mobile & Tablet Layout */}
       <section className="lg:hidden">
         <h2 className="text-center text-h3 font-black text-orangeWeb">
-          The Lyra Way
+          <AnimatedHeading>The Lyra Way</AnimatedHeading>
         </h2>
         <section className="mt-8 overflow-hidden" ref={emblaRef}>
           <section className="flex">

@@ -90,9 +90,9 @@ export default function ServicesCarouselClient({ services }) {
               emblaApi && emblaApi.scrollTo(index);
               restartAutoSlide(); // Reset timer when clicking a dot
             }}
-            className={`h-3 w-3 rounded-full transition-colors duration-300 lg:hidden ${
+            className={`h-2 w-2 rounded-full transition-all duration-300 lg:hidden ${
               currentIndex === index
-                ? "bg-orangeWeb"
+                ? "w-4 bg-orangeWeb"
                 : "bg-blueGray hover:bg-skyBlue"
             }`}
           ></button>
