@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { FaCheck } from "react-icons/fa";
 import { usePrinciplesCarousel } from "../hooks/usePrinciplesCarousel";
 import { motion, AnimatePresence } from "motion/react";
 import AnimatedHeading from "../Animations/AnimatedHeading";
 
-export function PrinciplesClient({ principles }) {
+export function PrinciplesClient({ principles, h2 }) {
   const { selected, setSelected, emblaRef, scrollToIndex } =
     usePrinciplesCarousel(principles);
 
@@ -17,9 +18,11 @@ export function PrinciplesClient({ principles }) {
         <section className="mx-auto grid grid-cols-2 gap-8">
           {/* Left Content */}
           <section className="max-w-sm space-y-16 xl:max-w-lg">
-            <h2 className="text-h2 font-black text-orangeWeb">
-              <AnimatedHeading>The Lyra Way</AnimatedHeading>
-            </h2>
+            {h2 && (
+              <h2 className="text-h2 font-black text-orangeWeb">
+                <AnimatedHeading>{h2}</AnimatedHeading>
+              </h2>
+            )}
             <AnimatePresence mode="wait">
               <motion.div
                 key={selected.title}
@@ -34,12 +37,22 @@ export function PrinciplesClient({ principles }) {
                 <p className="mt-4 text-h5 text-blueGray">
                   {selected.description}
                 </p>
+                {selected.bullets && (
+                  <ul className="space-y-4 pt-4">
+                    {selected.bullets.map((bullet, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <FaCheck className="mt-1 h-5 w-5 flex-shrink-0 text-orangeWeb" />
+                        <span className="text-h5 text-blueGray">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </motion.div>
             </AnimatePresence>
           </section>
 
           {/* Right Grid */}
-          <section className="">
+          <section className="pt-10">
             <section className="grid grid-cols-2 gap-4">
               {principles.map((principle) => {
                 const isSelected = selected.title === principle.title;
@@ -90,7 +103,7 @@ export function PrinciplesClient({ principles }) {
       {/* Mobile & Tablet Layout */}
       <section className="lg:hidden">
         <h2 className="text-center text-h3 font-black text-orangeWeb">
-          <AnimatedHeading>The Lyra Way</AnimatedHeading>
+          <AnimatedHeading>{h2}</AnimatedHeading>
         </h2>
         <section className="mt-8 overflow-hidden" ref={emblaRef}>
           <section className="flex">
@@ -105,6 +118,19 @@ export function PrinciplesClient({ principles }) {
                 <p className="mt-4 text-center text-h5 text-blueGray">
                   {principle.description}
                 </p>
+                {selected.bullets && (
+                  <ul className="space-y-4 pt-4">
+                    {selected.bullets.map((bullet, index) => (
+                      <li
+                        key={index}
+                        className="flex items-center justify-center gap-3 md:ml-2 md:justify-start"
+                      >
+                        <FaCheck className="mt-1 h-5 w-5 flex-shrink-0 text-orangeWeb" />
+                        <span className="text-h5 text-blueGray">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <section className="mt-6 aspect-[1.5] overflow-hidden rounded-2xl">
                   <Image
                     src={principle.image || "/placeholder.svg"}

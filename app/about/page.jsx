@@ -37,7 +37,7 @@ export default function About() {
       <AboutHero h1={`About us`} />
       <AboutUsStats />
       <MissionVisionGoal />
-      <Principles principles={principles} />
+      <Principles principles={principles} h2={`The Lyra Way`} />
       <TestimonialSection h2={`Testimonials`} />
     </section>
   );
