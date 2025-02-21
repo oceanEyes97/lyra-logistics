@@ -1,4 +1,5 @@
 import AnimatedCounter from "../Animations/AnimatedCounter";
+import AnimatedHeading from "../Animations/AnimatedHeading";
 
 const data = [
   [
@@ -23,7 +24,7 @@ export default function AboutUsStats() {
         {/* Left Side - Text Section */}
         <div className="space-y-6 font-lato">
           <h2 className="text-h2 font-black text-orangeWeb sm:text-4xl">
-            Who are we?
+            <AnimatedHeading>Who are we?</AnimatedHeading>
           </h2>
           <p className="text-base text-oxfordBlue dark:text-white">
             Lyra Logistics is a freight brokerage company specializing in

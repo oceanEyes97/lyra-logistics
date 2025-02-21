@@ -81,9 +81,9 @@ export default function ImpactCarouselClient({ impactData }) {
               emblaApi && emblaApi.scrollTo(index);
               restartAutoSlide(); // ✅ Reset timer when user clicks dot
             }}
-            className={`h-3 w-3 rounded-full transition-colors duration-300 ${
+            className={`h-2 w-2 rounded-full transition-all duration-300 ${
               currentIndex === index
-                ? "bg-orangeWeb"
+                ? "w-4 bg-orangeWeb"
                 : "bg-blueGray hover:bg-skyBlue"
             }`}
           ></button>
