@@ -28,7 +28,9 @@ export default {
         big: ["24px", { fontWeight: "400" }], // Lato Regular
         italic: ["16px", { fontWeight: "400" }], // Lato Italic
       },
-      backgroundImage: {},
+      backgroundImage: {
+        "not-found": "url('/Backgrounds/not-found.webp')",
+      },
       colors: {
         oxfordBlue: "#101B32",
         orangeWeb: "#FDAB17",
