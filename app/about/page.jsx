@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import AboutHero from "../components/Hero/AboutHero";
 import MissionVisionGoal from "../components/Impact/MissionVisionGoal";
 import AboutUsStats from "../components/Intro/AboutUsStats";
 import Principles from "../components/Principles/Principles";
 import TestimonialSection from "../components/Testimonials/TestimonialSection";
+import LoadingSpiner from "../components/LoadingSpiner";
 
 export default function About() {
   const principles = [
@@ -33,12 +35,14 @@ export default function About() {
   ];
 
   return (
-    <section>
-      <AboutHero h1={`About us`} />
-      <AboutUsStats />
-      <MissionVisionGoal />
-      <Principles principles={principles} h2={`The Lyra Way`} />
-      <TestimonialSection h2={`Testimonials`} />
-    </section>
+    <Suspense fallback={<LoadingSpiner />}>
+      <section>
+        <AboutHero h1={`About us`} />
+        <AboutUsStats />
+        <MissionVisionGoal />
+        <Principles principles={principles} h2={`The Lyra Way`} />
+        <TestimonialSection h2={`Testimonials`} />
+      </section>
+    </Suspense>
   );
 }
