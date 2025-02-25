@@ -4,10 +4,10 @@ import ServicesCarousel from "./ServicesCarousel";
 export default function ServicesSection({ h2 }) {
   const services = [
     {
-      title: "Full",
+      title: "FTL",
       description:
         "Dependable and cost-effective process to transport large goods shipments.",
-      icon: "/icons/full.svg",
+      icon: "/icons/ftl.svg",
     },
     {
       title: "LTL",

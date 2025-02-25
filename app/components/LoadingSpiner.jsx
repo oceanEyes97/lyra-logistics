@@ -1,5 +1,3 @@
-"use client";
-
 export default function LoadingSpiner() {
   return (
     <section className="flex min-h-screen items-center justify-center bg-oxfordBlue">

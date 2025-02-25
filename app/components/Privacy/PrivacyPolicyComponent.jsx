@@ -1,0 +1,168 @@
+import Link from "next/link";
+import AnimatedHeading from "@/app/components/Animations/AnimatedHeading";
+import AnimatedParagraph from "@/app/components/Animations/AnimatedParagraph";
+
+export default function PrivacyPolicyComponent({
+  content,
+  mainParagraph,
+  lastUpdate,
+}) {
+  return (
+    <section className="min-h-screen w-full bg-orangeWeb pb-10 pt-40 font-lato transition-all duration-500 dark:bg-oxfordBlue">
+      <section className="mx-auto max-w-xl rounded-lg border-2 border-oxfordBlue bg-white p-8 dark:border-orangeWeb dark:bg-oxfordBlue md:max-w-2xl md:p-10 lg:max-w-4xl lg:p-14">
+        {/* Heading */}
+        <AnimatedHeading>
+          <h1 className="text-center text-xl font-bold text-blueGray dark:text-orangeWeb md:text-2xl lg:text-3xl">
+            Privacy Policy
+          </h1>
+        </AnimatedHeading>
+
+        {/* Last Update */}
+        {lastUpdate && (
+          <section className="mb-8 mt-4 max-w-none px-2 text-oxfordBlue dark:text-white">
+            <AnimatedParagraph>
+              <p>Last Updated: {lastUpdate}</p>
+            </AnimatedParagraph>
+          </section>
+        )}
+
+        {/* Main Paragraph */}
+        {mainParagraph && (
+          <section className="mb-8 max-w-none px-2 text-oxfordBlue dark:text-white">
+            <AnimatedParagraph>
+              <p>
+                {mainParagraph.split("\n").map((paragraph, idx) => (
+                  <span key={idx}>
+                    {paragraph}
+                    <br />
+                  </span>
+                ))}
+              </p>
+            </AnimatedParagraph>
+          </section>
+        )}
+
+        {/* Content Rendering */}
+        <section className="mt-10">
+          {content.map((item, index) => (
+            <section key={index} className="my-10">
+              {/* Section Heading */}
+              {item.h2 && (
+                <AnimatedHeading>
+                  <h2 className="mb-4 text-xl text-blueGray dark:text-orangeWeb md:text-2xl">
+                    {item.h2}
+                  </h2>
+                </AnimatedHeading>
+              )}
+
+              {/* Before List */}
+              {item.beforeList && (
+                <section className="mb-4 max-w-none text-oxfordBlue dark:text-white md:px-2">
+                  <AnimatedParagraph>
+                    <p>
+                      {item.beforeList.split("\n").map((paragraph, idx) => (
+                        <span key={idx}>
+                          {paragraph}
+                          <br />
+                        </span>
+                      ))}
+                    </p>
+                  </AnimatedParagraph>
+                </section>
+              )}
+
+              {/* Unordered List */}
+              {item.ul && (
+                <ul className="ml-6 mt-4 list-disc text-oxfordBlue marker:text-oxfordBlue dark:text-white dark:marker:text-orangeWeb">
+                  {item.ul.map((listItem, idx) => (
+                    <li key={idx}>
+                      {typeof listItem === "object" &&
+                      listItem.type === "link" ? (
+                        <Link
+                          href={listItem.href}
+                          className="text-darkYellow hover:text-darkPurple hover:underline dark:hover:text-orangeWeb"
+                        >
+                          {listItem.text}
+                        </Link>
+                      ) : (
+                        listItem
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {/* Ordered List (Standalone) */}
+              {item.ol && (
+                <ol className="ml-6 mt-4 list-decimal text-oxfordBlue dark:text-white">
+                  {item.ol.map((orderedItem, idx) => (
+                    <li key={idx} className="mt-2">
+                      {orderedItem}
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {/* Ordered List with Nested Unordered List */}
+              {item.olNested && (
+                <ol className="ml-6 mt-4 list-decimal text-oxfordBlue dark:text-white">
+                  {item.olNested.map((orderedItem, idx) => (
+                    <li key={idx} className="mt-2">
+                      <strong>{orderedItem.title}</strong>
+                      {orderedItem.ul && (
+                        <ul className="ml-6 mt-2 list-disc text-oxfordBlue marker:text-oxfordBlue dark:text-white dark:marker:text-orangeWeb">
+                          {orderedItem.ul.map((unorderedItem, subIdx) => (
+                            <li key={subIdx}>{unorderedItem}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {/* After List */}
+              {item.afterList && (
+                <section className="mb-4 max-w-none whitespace-pre-wrap text-oxfordBlue dark:text-white md:px-2">
+                  <AnimatedParagraph>
+                    <p>
+                      {item.afterList.split("\n").map((paragraph, idx) => (
+                        <span key={idx}>
+                          {paragraph}
+                          <br />
+                        </span>
+                      ))}
+                    </p>
+                  </AnimatedParagraph>
+                </section>
+              )}
+
+              {/* Paragraph Content */}
+              {item.p && (
+                <section className="mb-4 max-w-none text-oxfordBlue dark:text-white md:px-2">
+                  <p>
+                    {item.p.split("\n").map((paragraph, idx) => (
+                      <span key={idx}>
+                        {paragraph}
+                        <br />
+                      </span>
+                    ))}
+                    {item.link && (
+                      <Link
+                        href={item.link.href}
+                        className="text-oxfordBlue hover:text-blueGray hover:underline dark:hover:text-orangeWeb"
+                      >
+                        {item.link.text}
+                      </Link>
+                    )}
+                    {item.trailingContent}
+                  </p>
+                </section>
+              )}
+            </section>
+          ))}
+        </section>
+      </section>
+    </section>
+  );
+}

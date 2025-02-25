@@ -13,6 +13,7 @@ import { FaUserCircle } from "react-icons/fa";
 import { MdArrowForward } from "react-icons/md";
 import { createDocument } from "@/app/firebase/config";
 import MotionDiv from "../Animations/MotionDiv";
+import Link from "next/link";
 
 const customTextInputTheme = {
   field: {
@@ -23,7 +24,7 @@ const customTextInputTheme = {
         md: "p-2.5 text-sm",
       },
       colors: {
-        gray: "bg-white border-white text-oxfordBlue placeholder-oxfordBlue/60 focus:border-blueGray focus:ring-blueGray",
+        gray: "bg-white border-white text-oxfordBlue placeholder-oxfordBlue/60 dark:placeholder-orangeWeb focus:border-blueGray focus:ring-blueGray",
       },
       withAddon: {
         on: "rounded-lg",
@@ -36,7 +37,7 @@ const customTextInputTheme = {
 const customTextareaTheme = {
   base: "block w-full border rounded-lg disabled:cursor-not-allowed disabled:opacity-50 font-lato",
   colors: {
-    gray: "bg-white border-white text-oxfordBlue placeholder-oxfordBlue/60 focus:border-blueGray focus:ring-blueGray",
+    gray: "bg-white border-white text-oxfordBlue placeholder-oxfordBlue/60 dark:placeholder-orangeWeb focus:border-blueGray focus:ring-blueGray",
   },
 };
 
@@ -111,7 +112,7 @@ export default function ContactForm() {
             color: #FDAB17;
           }
           a {
-            color: #6596CF;
+            color: #71CBE9 !important;
             text-decoration: none;
             font-weight: bold;
           }
@@ -396,7 +397,14 @@ export default function ContactForm() {
               <Label
                 htmlFor="acceptTerms"
                 className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-orangeWeb"
-                value="Terms of Service (required)"
+                value={
+                  <Link
+                    className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
+                    href={"/terms-of-service"}
+                  >
+                    Terms of Service (required)
+                  </Link>
+                }
               />
             </div>
             <div className="flex items-center">
@@ -409,7 +417,14 @@ export default function ContactForm() {
               <Label
                 htmlFor="acceptPrivacy"
                 className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-orangeWeb"
-                value="Privacy Policy (required)"
+                value={
+                  <Link
+                    className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
+                    href={"/privacy-policy"}
+                  >
+                    Privacy Policy (required)
+                  </Link>
+                }
               />
             </div>
             <div className="flex items-center">
