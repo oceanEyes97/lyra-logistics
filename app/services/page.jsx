@@ -1,10 +1,8 @@
-import { Suspense } from "react";
 import FirstStepBanner from "../components/CTA/FirstStepBanner";
 import PartnerUpBanner from "../components/CTA/PartnerUpBanner";
 import ServicesHero from "../components/Hero/ServicesHero";
 import ImpactSection from "../components/Impact/ImpactSection";
 import Principles from "../components/Principles/Principles";
-import LoadingSpiner from "../components/LoadingSpiner";
 
 export default function Services() {
   const principles = [
@@ -51,22 +49,20 @@ We can accommodate your special requirements, such as length, width, weight, or 
     },
   ];
   return (
-    <Suspense fallback={<LoadingSpiner />}>
-      <section>
-        <ServicesHero
-          h1={`Services`}
-          p={`Full - Dependable and cost-effective process 
+    <section>
+      <ServicesHero
+        h1={`Services`}
+        p={`Full - Dependable and cost-effective process 
 to transport large goods shipments.`}
-        />
-        <Principles principles={principles} />
-        <FirstStepBanner h2={`Let's take the first step together`} />
-        <ImpactSection
-          h2={`Our Impact`}
-          p={`Smarter and reliable delivery makes a difference. 
-      See our impact in numbers.`}
-        />
-        <PartnerUpBanner h2={`Let's Partner Up`} />
-      </section>
-    </Suspense>
+      />
+      <Principles principles={principles} />
+      <FirstStepBanner h2={`Let's take the first step together`} />
+      <ImpactSection
+        h2={`Our Impact`}
+        p={`Smarter and reliable delivery makes a difference. 
+  See our impact in numbers.`}
+      />
+      <PartnerUpBanner h2={`Let's Partner Up`} />
+    </section>
   );
 }

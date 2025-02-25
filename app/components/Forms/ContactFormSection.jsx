@@ -13,6 +13,7 @@ import { FaUserCircle } from "react-icons/fa";
 import { MdArrowForward } from "react-icons/md";
 import { createDocument } from "@/app/firebase/config";
 import MotionDiv from "../Animations/MotionDiv";
+import Link from "next/link";
 
 const customTextInputTheme = {
   field: {
@@ -112,7 +113,7 @@ const ContactFormSection = () => {
             color: #FDAB17;
           }
           a {
-            color: #6596CF;
+            color: #71CBE9 !important;
             text-decoration: none;
             font-weight: bold;
           }
@@ -415,7 +416,14 @@ const ContactFormSection = () => {
               <Label
                 htmlFor="acceptTerms"
                 className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-oxfordBlue"
-                value="Terms of Service (required)"
+                value={
+                  <Link
+                    className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
+                    href={"/terms-of-service"}
+                  >
+                    Terms of Service (required)
+                  </Link>
+                }
               />
             </div>
             <div className="flex items-center">
@@ -428,7 +436,14 @@ const ContactFormSection = () => {
               <Label
                 htmlFor="acceptPrivacy"
                 className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-oxfordBlue"
-                value="Privacy Policy (required)"
+                value={
+                  <Link
+                    className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
+                    href={"/privacy-policy"}
+                  >
+                    Privacy Policy (required)
+                  </Link>
+                }
               />
             </div>
             <div className="flex items-center">
