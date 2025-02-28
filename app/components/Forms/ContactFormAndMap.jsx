@@ -12,7 +12,7 @@ export default function ContactFormAndMap() {
   };
 
   return (
-    <section className="bg-orangeWeb transition-all duration-500 dark:bg-oxfordBlue">
+    <section className="bg-orangeWeb font-lato transition-all duration-500 dark:bg-oxfordBlue">
       <section className="grid grid-cols-1 md:px-5 lg:grid-cols-2 lg:px-10 xl:px-28">
         <ContactForm />
         <ContactLocation location={location} />

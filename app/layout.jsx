@@ -60,7 +60,7 @@ export default function RootLayout({ children }) {
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body className={lato.variable}>
-        <Navigation CTA={{ text: "Get a Quote", link: "/quote" }} />
+        <Navigation CTA={{ text: "Get a Quote", link: "/shippers" }} />
         <main>{children}</main>
         <FooterComponent />
       </body>

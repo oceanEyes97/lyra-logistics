@@ -211,7 +211,7 @@ const ContactFormSection = () => {
 
       // Save the contact form data to Firestore in the "mail" collection
       await createDocument("mail", {
-        to: ["supportit@wersirius.com"],
+        to: ["supportit@wersirius.com", "lazar@lyralogistics.com"],
         message: {
           subject: "New Message - Contact Form",
           html: generateEmailContent(formData),
@@ -224,17 +224,16 @@ const ContactFormSection = () => {
         },
       });
 
-      // Save marketing consent data if the user agrees
-      if (formData.acceptMarketing) {
-        await createDocument("marketingConsents", {
-          name: formData.name,
-          phoneNumber: formData.phoneNumber,
-          email: formData.email,
-          company: formData.company,
-          consentGivenAt: createdAt,
-        });
-      }
-
+      await createDocument("marketingConsents", {
+        name: formData.name,
+        termsAccept: formData.acceptTerms,
+        privacyAccept: formData.acceptPrivacy,
+        marketingAccept: formData.acceptMarketing,
+        phoneNumber: formData.phoneNumber,
+        email: formData.email,
+        company: formData.company,
+        consentGivenAt: createdAt,
+      });
       //uncoment later for analytics
       // if (typeof window !== "undefined" && window.gtag) {
       //   window.gtag("event", "form_submission", {
@@ -298,7 +297,7 @@ const ContactFormSection = () => {
   };
 
   return (
-    <section className="bg-orangeWeb py-20 transition-all duration-300">
+    <section className="bg-orangeWeb py-20 font-lato transition-all duration-300">
       <div className="mx-auto max-w-2xl px-4">
         {toast.visible && (
           <Toast className="fixed bottom-4 right-0 z-50 rounded-2xl border border-orangeWeb bg-oxfordBlue text-orangeWeb transition-all duration-300 dark:border-white dark:bg-oxfordBlue md:bottom-5 md:right-3">

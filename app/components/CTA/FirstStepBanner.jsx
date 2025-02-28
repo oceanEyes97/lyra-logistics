@@ -25,7 +25,7 @@ export default function FirstStepBanner({ h2 }) {
               delay={0.2}
               className="mb-8 max-w-7xl font-lato text-3xl font-black md:indent-1 md:text-5xl"
             />
-            <ButtonCTAInverse link={`/carriers`} CTA={`Ship With Us`} />
+            <ButtonCTAInverse link={`/contact`} CTA={`Contact Us`} />
           </section>
         </section>
       </section>

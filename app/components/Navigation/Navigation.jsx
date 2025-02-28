@@ -4,7 +4,6 @@ import {
   Navbar,
   NavbarBrand,
   NavbarCollapse,
-  NavbarLink,
   NavbarToggle,
 } from "flowbite-react";
 import MotionDiv from "../Animations/MotionDiv";
