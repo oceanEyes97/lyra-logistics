@@ -26,11 +26,6 @@ export default function ServicesHero({ h1, p }) {
           tag="p"
           className="mt-5 max-w-md font-lato text-base text-white md:indent-1 md:text-lg"
         />
-        <section className="mt-8 grid grid-cols-1 gap-4">
-          <section>
-            <ButtonCTAInverse link={`/carriers`} CTA={`Learn More`} />
-          </section>
-        </section>
       </section>
     </section>
   );

@@ -8,7 +8,7 @@ const navigationLinks = [
   { title: "Shippers", href: "/shippers" },
   { title: "Carriers", href: "/carriers" },
   { title: "Contact us", href: "/contact" },
-  { title: "Get a Quote", href: "/quote" },
+  { title: "Get a Quote", href: "/shippers" },
 ];
 
 export default function FooterColumns() {

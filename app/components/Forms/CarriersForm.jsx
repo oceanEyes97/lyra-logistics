@@ -32,6 +32,7 @@ export default function CarriersForm() {
     firstName: "",
     lastName: "",
     country: "",
+    mcNumber: "",
     phoneNumber: "",
     email: "",
     acceptTerms: false,
@@ -140,6 +141,7 @@ export default function CarriersForm() {
           <ul>
             <li><strong>Name:</strong> ${formData.firstName} ${formData.lastName} </li>
             <li><strong>Country:</strong> ${formData.country}</li>
+            <li><strong>MC Number:</strong> ${formData.mcNumber}</li>
             <li><strong>Email:</strong> <a href="mailto:${formData.email}">${formData.email}</a></li>
             <li><strong>Phone:</strong> <a href="tel:${formData.phoneNumber}">${formData.phoneNumber}</a></li>
           </ul>
@@ -196,7 +198,7 @@ export default function CarriersForm() {
 
       // Save the contact form data to Firestore in the "mail" collection
       await createDocument("mail", {
-        to: ["supportit@wersirius.com"],
+        to: ["supportit@wersirius.com", "lazar@lyralogistics.com"],
         message: {
           subject: "New Message - Haul For Us Form",
           html: generateEmailContent(formData),
@@ -209,15 +211,16 @@ export default function CarriersForm() {
         },
       });
 
-      // Save marketing consent data if the user agrees
-      if (formData.acceptMarketing) {
-        await createDocument("marketingConsents", {
-          name: formData.name,
-          phoneNumber: formData.phoneNumber,
-          email: formData.email,
-          consentGivenAt: createdAt,
-        });
-      }
+      await createDocument("marketingConsents", {
+        firstName: formData.firstName,
+        lasttName: formData.lastName,
+        phoneNumber: formData.phoneNumber,
+        termsAccept: formData.acceptTerms,
+        privacyAccept: formData.acceptPrivacy,
+        marketingAccept: formData.acceptMarketing,
+        email: formData.email,
+        consentGivenAt: createdAt,
+      });
 
       //uncoment later for analytics
       // if (typeof window !== "undefined" && window.gtag) {
@@ -238,6 +241,7 @@ export default function CarriersForm() {
         firstName: "",
         lastName: "",
         country: "",
+        mcNumber: "",
         phoneNumber: "",
         email: "",
         acceptTerms: false,
@@ -271,6 +275,7 @@ export default function CarriersForm() {
       formData.firstName &&
       formData.lastName &&
       formData.country &&
+      formData.mcNumber &&
       formData.phoneNumber &&
       phoneRegex.test(formData.phoneNumber) &&
       formData.email &&
@@ -283,7 +288,7 @@ export default function CarriersForm() {
   };
 
   return (
-    <section className="bg-orangeWeb py-40 transition-all duration-500 dark:bg-oxfordBlue">
+    <section className="bg-oxfordBlue py-40 font-lato transition-all duration-500">
       <section className="mx-auto max-w-2xl px-4">
         {toast.visible && (
           <Toast className="fixed bottom-4 right-0 z-50 rounded-2xl border border-orangeWeb bg-oxfordBlue text-orangeWeb transition-all duration-300 dark:border-white dark:bg-oxfordBlue md:bottom-5 md:right-3">
@@ -295,10 +300,10 @@ export default function CarriersForm() {
         )}
 
         <section className="mb-8 text-center">
-          <h1 className="mb-6 text-h3 font-bold text-oxfordBlue dark:text-orangeWeb md:text-h2">
+          <h1 className="mb-6 text-h3 font-black text-orangeWeb md:text-h2 lg:text-h1">
             Haul for us
           </h1>
-          <p className="font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb">
+          <p className="font-lato text-base font-bold text-orangeWeb">
             Fill out the form, and lets find out together how
           </p>
         </section>
@@ -308,7 +313,7 @@ export default function CarriersForm() {
             <Label
               htmlFor="firstName"
               value="First Name (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
             />
             <TextInput
               id="firstName"
@@ -325,7 +330,7 @@ export default function CarriersForm() {
             <Label
               htmlFor="lastName"
               value="Last Name (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
             />
             <TextInput
               id="lastName"
@@ -343,7 +348,7 @@ export default function CarriersForm() {
             <Label
               htmlFor="country"
               value="Country (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
             />
             <TextInput
               id="country"
@@ -358,9 +363,26 @@ export default function CarriersForm() {
           </section>
           <section>
             <Label
+              htmlFor="MC number"
+              value="MC number (required)"
+              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
+            />
+            <TextInput
+              id="mcNumber"
+              type="text"
+              autoComplete="true"
+              placeholder="Enter your MC Number"
+              value={formData.mcNumber || ""}
+              onChange={handleChange}
+              theme={customTextInputTheme}
+              className={`${reqFields ? "rounded-lg border border-conquellcot" : ""}`}
+            />
+          </section>
+          <section>
+            <Label
               htmlFor="email"
               value="Email (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
             />
             <TextInput
               id="email"
@@ -377,7 +399,7 @@ export default function CarriersForm() {
             <Label
               htmlFor="phoneNumber"
               value="Phone (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
             />
             <TextInput
               id="phoneNumber"
@@ -400,7 +422,7 @@ export default function CarriersForm() {
               />
               <Label
                 htmlFor="acceptTerms"
-                className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-orangeWeb"
+                className="ml-2 font-lato text-sm font-bold text-orangeWeb dark:text-orangeWeb"
                 value={
                   <Link
                     className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
@@ -420,7 +442,7 @@ export default function CarriersForm() {
               />
               <Label
                 htmlFor="acceptPrivacy"
-                className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-orangeWeb"
+                className="ml-2 font-lato text-sm font-bold text-orangeWeb dark:text-orangeWeb"
                 value={
                   <Link
                     className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
@@ -440,7 +462,7 @@ export default function CarriersForm() {
               />
               <Label
                 htmlFor="acceptMarketing"
-                className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-orangeWeb"
+                className="ml-2 font-lato text-sm font-bold text-orangeWeb dark:text-orangeWeb"
                 value="By checking this box, you agree to receive SMS messages about operational updates from Lyra Logistics Inc. Please refer to our privacy policy. You can reply STOP to opt-out at any time. Message and data rates may apply. 
   Messaging frequency may vary. Text HELP to +1 224-803-2959 for assistance."
               />
@@ -451,7 +473,7 @@ export default function CarriersForm() {
             <MotionDiv>
               <Button
                 as="span"
-                className="group w-full cursor-pointer items-center rounded-lg bg-oxfordBlue font-lato text-bold text-white transition-all duration-300 hover:border hover:border-white hover:bg-orangeWeb disabled:bg-oxfordBlue/80 dark:bg-orangeWeb dark:hover:bg-blueGray md:max-w-52"
+                className="group w-full cursor-pointer items-center rounded-lg bg-orangeWeb font-lato text-bold text-white transition-all duration-300 hover:border hover:border-white hover:bg-blueGray dark:bg-orangeWeb dark:hover:bg-blueGray md:max-w-52"
                 onClick={handleSubmit}
                 disabled={loading}
               >
