@@ -10,7 +10,7 @@ export const metadata = {
     template: "%s | Lyra Logistics",
   },
   description:
-    "Lyra Logistics, - Elevated logistics, a dependable network of carriers.",
+    "Lyra Logistics, - Elevated logistics, a dependable network of carriers. Want to know more? Contact us today!",
   twitter: {
     card: "summary_large_image",
   },

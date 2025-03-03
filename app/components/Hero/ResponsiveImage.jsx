@@ -32,7 +32,7 @@ export default function ResponsiveImage({ mobileSrc, desktopSrc, alt, blur }) {
         alt={alt}
         fill={true} // Makes the image fill the container
         priority={true} // Preload for better LCP
-        className={`object-cover object-right md:object-center ${blur}`}
+        className={`object-cover object-center ${blur}`}
       />
     </div>
   );
