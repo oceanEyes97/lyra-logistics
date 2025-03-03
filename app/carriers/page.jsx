@@ -8,14 +8,14 @@ export async function generateMetadata() {
       absolute: "Carriers | Lyra Logistics",
     },
     description:
-      "Lyra Logistics, - Elevated logistics, a dependable network of carriers.",
+      "Lyra Logistics, - Elevated logistics, a dependable network of carriers. Want to know more? Contact us today!",
     alternates: {
       canonical: "https://lyralogsitics.com",
     },
     openGraph: {
       title: "Lyra Logistics",
       description:
-        "Lyra Logistics, - Elevated logistics, a dependable network of carriers.",
+        "Lyra Logistics, - Elevated logistics, a dependable network of carriers. Want to know more? Contact us today!",
       url: "https://lyralogsitics.com",
       siteName: "Lyra Logistics",
       locale: "en_US",
@@ -34,7 +34,7 @@ export async function generateMetadata() {
       card: "summary_large_image",
       title: "Lyra Logistics",
       description:
-        "Lyra Logistics, - Elevated logistics, a dependable network of carriers.",
+        "Lyra Logistics, - Elevated logistics, a dependable network of carriers. Want to know more? Contact us today!",
       images: [
         {
           url: "https://lyralogsitics.com/opengraph/opengraph-image.png",
