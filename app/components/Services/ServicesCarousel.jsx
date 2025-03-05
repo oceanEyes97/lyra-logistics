@@ -7,10 +7,10 @@ export default function ServicesCarousel({ services }) {
       {/* Carousel Wrapper */}
       <ServicesCarouselClient services={services} />
 
-      {/* Learn More Button */}
+      {/* Services Button */}
       <section className="mx-auto mt-4 flex justify-center">
         <ButtonCTAInverse
-          CTA={`Learn More`}
+          CTA={`Our Services`}
           link={`/services`}
           style={`dark:bg-orangeWeb`}
         />
