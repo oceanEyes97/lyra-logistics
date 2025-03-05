@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navigation } from "./components/Navigation/Navigation";
 import { ThemeModeScript } from "flowbite-react";
 import FooterComponent from "./components/Navigation/FooterComponent";
+import ConsentProvider from "./components/Analytics/ConsentProvider";
 
 export const metadata = {
   title: {
@@ -60,9 +61,11 @@ export default function RootLayout({ children }) {
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body className={lato.variable}>
-        <Navigation CTA={{ text: "Get a Quote", link: "/shippers" }} />
-        <main>{children}</main>
-        <FooterComponent />
+        <ConsentProvider ga_id={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}>
+          <Navigation CTA={{ text: "Get a Quote", link: "/shippers" }} />
+          <main>{children}</main>
+          <FooterComponent />
+        </ConsentProvider>
       </body>
     </html>
   );
