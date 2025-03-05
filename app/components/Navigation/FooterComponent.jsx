@@ -1,9 +1,7 @@
 import { Footer } from "flowbite-react";
-import Image from "next/image";
-import Link from "next/link";
 import FooterColumns from "./FooterColums";
 import FooterBottom from "./FooterBottom";
-import MotionDiv from "../Animations/MotionDiv";
+import FooterLogo from "./FooterLogo";
 
 const customFooterTheme = {
   root: {
@@ -20,17 +18,7 @@ export default function FooterComponent() {
       <section className="mx-auto grid w-full grid-cols-1 items-center">
         <section className="mx-auto mb-12 pt-8 lg:ml-10 xl:ml-48">
           {/* Logo Section */}
-          <Link href="/">
-            <MotionDiv>
-              <Image
-                src={`/Logos/lyra-logo.webp`}
-                alt="Lyra Logistics Logo"
-                width={120}
-                height={60}
-                priority
-              />
-            </MotionDiv>
-          </Link>
+          <FooterLogo />
         </section>
 
         {/* Main Content Section */}

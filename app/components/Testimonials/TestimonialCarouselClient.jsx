@@ -89,13 +89,14 @@ export default function TestimonialCarouselClient({ testimonials }) {
         {slides.map((_, index) => (
           <button
             key={index}
+            aria-label="slide indicators"
             onClick={() => {
               emblaApi && emblaApi.scrollTo(index);
               restartAutoSlide(); // Reset timer when clicking a dot
             }}
-            className={`h-2 w-2 rounded-full transition-all duration-300 lg:hidden ${
+            className={`h-3 w-3 rounded-full transition-all duration-300 lg:hidden ${
               currentIndex === index
-                ? "w-4 bg-oxfordBlue"
+                ? "w-5 bg-oxfordBlue"
                 : "bg-blueGray hover:bg-skyBlue"
             }`}
           ></button>
