@@ -153,9 +153,9 @@ export function PrinciplesClient({ principles, h2 }) {
               key={index}
               onClick={() => scrollToIndex(index)}
               className={cn(
-                "h-2 w-2 rounded-full",
+                "h-3 w-3 rounded-full",
                 selected.title === principle.title
-                  ? "w-4 bg-orangeWeb"
+                  ? "w-5 bg-orangeWeb"
                   : "bg-blueGray",
               )}
               aria-label={`Go to slide ${index + 1}`}

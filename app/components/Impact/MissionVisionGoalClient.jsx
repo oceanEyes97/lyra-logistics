@@ -128,8 +128,8 @@ export function MissionVisionGoalClient({ sections }) {
               key={index}
               onClick={() => scrollToIndex(index)}
               className={cn(
-                "h-2 w-2 rounded-full transition-all duration-300",
-                selected === section.title ? "w-4 bg-orangeWeb" : "bg-blueGray",
+                "h-3 w-3 rounded-full transition-all duration-300",
+                selected === section.title ? "w-5 bg-orangeWeb" : "bg-blueGray",
               )}
               aria-label={`Go to slide ${index + 1}`}
             />

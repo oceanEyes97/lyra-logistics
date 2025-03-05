@@ -38,6 +38,7 @@ export default function FooterBottom() {
             href="https://www.instagram.com/lyra.logistics"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="instagram social icon"
             className="text-white hover:text-orangeWeb"
           >
             <MotionDiv>
@@ -48,6 +49,7 @@ export default function FooterBottom() {
             href="https://www.linkedin.com/company/lyra-logistics-inc"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="linkedin social icon"
             className="text-white hover:text-orangeWeb"
           >
             <MotionDiv>
