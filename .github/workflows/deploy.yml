@@ -9,6 +9,17 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: Debug GitHub Secrets
+        run: |
+          echo "Checking if secrets are available..."
+          echo "LYRA_VPS_HOST=${{ secrets.LYRA_VPS_HOST || 'NOT SET' }}"
+          echo "LYRA_VPS_USERNAME=${{ secrets.LYRA_VPS_USERNAME || 'NOT SET' }}"
+          if [ -z "${{ secrets.LYRA_VPS_SSH_PRIVATE_KEY }}" ]; then
+            echo "LYRA_VPS_SSH_PRIVATE_KEY is NOT SET"
+          else
+            echo "LYRA_VPS_SSH_PRIVATE_KEY is SET"
+          fi
+
       - name: Executing remote SSH commands for deployment
         uses: appleboy/ssh-action@master
         with:
@@ -17,6 +28,8 @@ jobs:
           key: ${{ secrets.LYRA_VPS_SSH_PRIVATE_KEY }}
           port: 22
           script: |
+            echo "✅ Successfully connected to VPS via SSH"
+
             # Add local pnpm and pm2 to PATH
             export PATH=$PATH:/root/.local/share/pnpm
 
@@ -29,41 +42,40 @@ jobs:
             [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
             [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
-            # Stop and delete the current lyralogistics process
+            echo "🛑 Stopping existing lyralogistics process..."
             pm2 stop lyralogistics || true
             pm2 delete lyralogistics || true
 
-            # Navigate to the project directory
-            cd /root/lyralogistics
+            echo "📂 Navigating to the project directory"
+            cd /root/lyralogistics || { echo "❌ Directory /root/lyralogistics not found!"; exit 1; }
 
-            # Ensure the working directory is clean
+            echo "🧹 Cleaning the repository..."
             git reset --hard
             git clean -fd
 
-            # Pull the latest changes from the main branch
-            git pull origin main
+            echo "📥 Pulling latest changes from main branch..."
+            git pull origin main || { echo "❌ Failed to pull from GitHub!"; exit 1; }
 
-            # Clean up old build artifacts
-            rm -rf .next
-            rm -rf node_modules
+            echo "🧹 Removing old build artifacts..."
+            rm -rf .next node_modules
 
-            # Install dependencies and prune the pnpm store
+            echo "📦 Installing dependencies..."
             pnpm store prune
             pnpm self-update
-            pnpm install
+            pnpm install || { echo "❌ Failed to install dependencies!"; exit 1; }
 
-            # Build the Next.js application
-            pnpm build
+            echo "⚙️ Building the Next.js application..."
+            pnpm build || { echo "❌ Build failed!"; exit 1; }
 
-            # Ensure the script exists
+            echo "📝 Checking for start script..."
             if [ ! -f ./start-lyralogistics.sh ]; then
-              echo "Script start-lyralogistics.sh not found. Creating it now."
+              echo "⚠️ start-lyralogistics.sh not found, creating it..."
               echo -e '#!/bin/bash\ncd /root/lyralogistics\nPORT=3001 pnpm run start' > ./start-lyralogistics.sh
               chmod +x ./start-lyralogistics.sh
             fi
 
-            # Start the lyralogistics application with PM2
+            echo "🚀 Starting the lyralogistics application with PM2"
             pm2 start ./start-lyralogistics.sh --name "lyralogistics"
 
-            # Save the PM2 process list
+            echo "💾 Saving PM2 process list"
             pm2 save
