@@ -1,0 +1,69 @@
+name: Deploy to Production Server
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote SSH commands for deployment
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.LYRA_VPS_HOST }}
+          username: ${{ secrets.LYRA_VPS_USERNAME }}
+          key: ${{ secrets.LYRA_VPS_SSH_PRIVATE_KEY }}
+          port: 22
+          script: |
+            # Add local pnpm and pm2 to PATH
+            export PATH=$PATH:/root/.local/share/pnpm
+
+            # Ensure PM2 and PNPM are available
+            command -v pm2 || npm install -g pm2
+            command -v pnpm || npm install -g pnpm
+
+            # Load NVM for Node.js
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+            [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+            # Stop and delete the current lyralogistics process
+            pm2 stop lyralogistics || true
+            pm2 delete lyralogistics || true
+
+            # Navigate to the project directory
+            cd /root/lyralogistics
+
+            # Ensure the working directory is clean
+            git reset --hard
+            git clean -fd
+
+            # Pull the latest changes from the main branch
+            git pull origin main
+
+            # Clean up old build artifacts
+            rm -rf .next
+            rm -rf node_modules
+
+            # Install dependencies and prune the pnpm store
+            pnpm store prune
+            pnpm self-update
+            pnpm install
+
+            # Build the Next.js application
+            pnpm build
+
+            # Ensure the script exists
+            if [ ! -f ./start-lyralogistics.sh ]; then
+              echo "Script start-lyralogistics.sh not found. Creating it now."
+              echo -e '#!/bin/bash\ncd /root/lyralogistics\nPORT=3001 pnpm run start' > ./start-lyralogistics.sh
+              chmod +x ./start-lyralogistics.sh
+            fi
+
+            # Start the lyralogistics application with PM2
+            pm2 start ./start-lyralogistics.sh --name "lyralogistics"
+
+            # Save the PM2 process list
+            pm2 save
