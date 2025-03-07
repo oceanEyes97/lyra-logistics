@@ -10,13 +10,13 @@ export async function generateMetadata() {
     description:
       "Lyra Logistics, - Elevated logistics, a dependable network of carriers. Want to know more? Contact us today!",
     alternates: {
-      canonical: "https://lyralogistics.com",
+      canonical: "https://lyralogistics.com/carriers",
     },
     openGraph: {
       title: "Lyra Logistics",
       description:
         "Lyra Logistics, - Elevated logistics, a dependable network of carriers. Want to know more? Contact us today!",
-      url: "https://lyralogistics.com",
+      url: "https://lyralogistics.com/carriers",
       siteName: "Lyra Logistics",
       locale: "en_US",
       type: "website",
