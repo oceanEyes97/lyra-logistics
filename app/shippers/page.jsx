@@ -9,20 +9,20 @@ export async function generateMetadata() {
     description:
       "Lyra Logistics, - Elevated logistics, a dependable network of carriers. Want to know more? Contact us today!",
     alternates: {
-      canonical: "https://lyralogsitics.com",
+      canonical: "https://lyralogistics.com",
     },
     openGraph: {
       title: "Lyra Logistics",
       description:
         "Lyra Logistics, - Elevated logistics, a dependable network of carriers. Want to know more? Contact us today!",
-      url: "https://lyralogsitics.com",
+      url: "https://lyralogistics.com",
       siteName: "Lyra Logistics",
       locale: "en_US",
       type: "website",
       publishedTime: publishDate.toISOString(),
       images: [
         {
-          url: "https://lyralogsitics.com/opengraph/shippers.png",
+          url: "https://lyralogistics.com/opengraph/shippers.png",
           width: 1200,
           height: 630,
           alt: "Lyra Logistics",
@@ -36,7 +36,7 @@ export async function generateMetadata() {
         "Lyra Logistics, - Elevated logistics, a dependable network of carriers. Want to know more? Contact us today!",
       images: [
         {
-          url: "https://lyralogsitics.com/opengraph/opengraph-image.png",
+          url: "https://lyralogistics.com/opengraph/opengraph-image.png",
           width: 1200,
           height: 630,
           alt: "Lyra Logistics",
