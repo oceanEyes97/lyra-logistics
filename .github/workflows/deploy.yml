@@ -30,14 +30,12 @@ jobs:
           script: |
             echo "✅ Successfully connected to VPS via SSH"
 
-            # Add local pnpm and pm2 to PATH
-            export PATH=$PATH:/root/.local/share/pnpm
+            # Ensure pnpm and pm2 are available
+            export PATH=$HOME/.local/share/pnpm:$PATH
+            command -v pnpm || curl -fsSL https://get.pnpm.io/install.sh | sh -
+            command -v pm2 || pnpm add -g pm2
 
-            # Ensure PM2 and PNPM are available
-            command -v pm2 || npm install -g pm2
-            command -v pnpm || npm install -g pnpm
-
-            # Load NVM for Node.js
+            # Load NVM for Node.js (if applicable)
             export NVM_DIR="$HOME/.nvm"
             [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
             [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
@@ -48,6 +46,9 @@ jobs:
 
             echo "📂 Navigating to the project directory"
             cd /root/lyralogistics || { echo "❌ Directory /root/lyralogistics not found!"; exit 1; }
+
+            echo "🧹 Fixing repository permissions..."
+            git config --global --add safe.directory /root/lyralogistics
 
             echo "🧹 Cleaning the repository..."
             git reset --hard
@@ -70,7 +71,7 @@ jobs:
             echo "📝 Checking for start script..."
             if [ ! -f ./start-lyralogistics.sh ]; then
               echo "⚠️ start-lyralogistics.sh not found, creating it..."
-              echo -e '#!/bin/bash\ncd /root/lyralogistics\nPORT=3001 pnpm run start' > ./start-lyralogistics.sh
+              echo -e '#!/bin/bash\ncd /root/lyralogistics\nPORT=3000 pnpm run start' > ./start-lyralogistics.sh
               chmod +x ./start-lyralogistics.sh
             fi
 
