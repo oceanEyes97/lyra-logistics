@@ -33,19 +33,5 @@
   "background_color": "#ffffff",
   "display": "standalone",
   "start_url": "/",
-  "scope": "/",
-  "screenshots": [
-    {
-      "src": "/Screenshots/homepage-wide.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide"
-    },
-    {
-      "src": "/Screenshots/mobile-homepage.png",
-      "sizes": "720x1280",
-      "type": "image/png",
-      "form_factor": "narrow"
-    }
-  ]
+  "scope": "/"
 }
