@@ -56,7 +56,7 @@ export async function generateMetadata() {
     authors: [{ name: "Lyra Logistics" }],
     publisher: "Lyra Logistics",
     robots: { index: true, follow: true },
-    metadataBase: new URL("https://wersirius.com"),
+    metadataBase: new URL("https://lyralogistics.com/"),
   };
 }
 

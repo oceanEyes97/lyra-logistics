@@ -27,7 +27,7 @@ export async function generateMetadata() {
       publishedTime: publishDate.toISOString(),
       images: [
         {
-          url: "https://lyralogistics.com/opengraph/carriers.png",
+          url: "https://lyralogistics.com/opengraph/services.png",
           width: 1200,
           height: 630,
           alt: "Lyra Logistics",
@@ -60,7 +60,7 @@ export async function generateMetadata() {
     authors: [{ name: "Lyra Logistics" }],
     publisher: "Lyra Logistics",
     robots: { index: true, follow: true },
-    metadataBase: new URL("https://wersirius.com"),
+    metadataBase: new URL("https://lyralogistics.com/"),
   };
 }
 
