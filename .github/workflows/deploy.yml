@@ -35,14 +35,22 @@ jobs:
             command -v pnpm || curl -fsSL https://get.pnpm.io/install.sh | sh -
             command -v pm2 || pnpm add -g pm2
 
+            # Enable Corepack for PNPM (Fix PNPM Self-Update Issue)
+            corepack enable pnpm
+
             # Load NVM for Node.js (if applicable)
             export NVM_DIR="$HOME/.nvm"
             [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
             [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
-            echo "🛑 Stopping existing lyralogistics process..."
-            pm2 stop lyralogistics || true
-            pm2 delete lyralogistics || true
+            # Check if PM2 process exists before stopping it
+            if pm2 list | grep -q lyralogistics; then
+              echo "🛑 Stopping existing lyralogistics process..."
+              pm2 stop lyralogistics
+              pm2 delete lyralogistics
+            else
+              echo "ℹ️ No existing lyralogistics process found. Skipping stop/delete step."
+            fi
 
             echo "📂 Navigating to the project directory"
             cd /root/lyralogistics || { echo "❌ Directory /root/lyralogistics not found!"; exit 1; }
@@ -62,8 +70,10 @@ jobs:
 
             echo "📦 Installing dependencies..."
             pnpm store prune
-            pnpm self-update
             pnpm install || { echo "❌ Failed to install dependencies!"; exit 1; }
+
+            # Approve necessary build scripts
+            pnpm approve-builds
 
             echo "⚙️ Building the Next.js application..."
             pnpm build || { echo "❌ Build failed!"; exit 1; }
