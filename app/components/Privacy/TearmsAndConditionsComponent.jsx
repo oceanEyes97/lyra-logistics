@@ -221,7 +221,7 @@ export default function TermsAndConditionsComponent({
                     {item.link && (
                       <Link
                         href={item.link.href}
-                        className="text-oxfordBlue hover:text-blueGray hover:underline dark:hover:text-orangeWeb"
+                        className="text-oxfordBlue hover:text-blueGray hover:underline dark:text-blueGray dark:hover:text-orangeWeb"
                       >
                         {item.link.text}
                       </Link>
