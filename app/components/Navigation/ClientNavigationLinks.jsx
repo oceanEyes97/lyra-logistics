@@ -4,11 +4,11 @@ import ButtonCTA from "../CTA/ButtonCTA";
 
 export default function ClientNavigationLinks({ CTA = null }) {
   const Pages = [
-    { title: "Home", href: "/" },
     { title: "About", href: "/about" },
     { title: "Services", href: "/services" },
     { title: "Shippers", href: "/shippers" },
     { title: "Carriers", href: "/carriers" },
+    { title: "Insights", href: "/insights" },
     { title: "Contact", href: "/contact" },
   ];
 

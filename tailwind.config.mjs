@@ -54,5 +54,5 @@ export default {
       // => @media (min-width: 1280px) { ... }
     },
   },
-  plugins: [flowbite.plugin()],
+  plugins: [flowbite.plugin(),require('@tailwindcss/typography'),],
 };
