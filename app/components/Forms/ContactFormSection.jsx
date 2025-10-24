@@ -46,10 +46,10 @@ const formTheme = createTheme({
     },
   },
   button: {
-    base: "rounded-lg font-lato focus:outline-none",
+    base: "rounded-lg font-lato  focus:outline-none",
     color: {
       // use color="dark"
-      dark: "bg-oxford-blue text-white enabled:hover:bg-orange-web enabled:hover:text-oxford-blue",
+      dark: "bg-oxford-blue hover:bg-blue-gray text-white enabled:hover:bg-blue-gray enabled:hover:text-white",
     },
     size: { md: "px-4 py-2 text-sm" },
   },
