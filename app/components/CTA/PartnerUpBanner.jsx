@@ -8,7 +8,7 @@ import ButtonCTA from "./ButtonCTA";
 export default function PartnerUpBanner({ h2 }) {
   return (
     <Suspense fallback={<LoadingSpiner />}>
-      <section className="relative h-screen max-h-[25rem]">
+      <section className="relative h-screen max-h-100">
         {/* Use ResponsiveImage to dynamically load mobile or desktop images */}
         <ResponsiveImage
           mobileSrc="/Backgrounds/partner-up-mobile.webp"

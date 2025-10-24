@@ -169,7 +169,7 @@ As long as the website and the information and services on the website are provi
     <>
       <TearmsAndCOnditionsComponent
         content={content}
-        mainParagraph={`\nWelcome to Lyra Logistics! These terms and conditions outline the rules and regulations for the use of Lyra Logistics's Website, located at lyralogistics.com.
+        mainParagraph={`\nWelcome to Lyra Logistics! These terms and conditions outline-solid the rules and regulations for the use of Lyra Logistics's Website, located at lyralogistics.com.
 
 By accessing this website we assume you accept these terms and conditions. Do not continue to use Lyra Logistics if you do not agree to take all of the terms and conditions stated on this page.
 

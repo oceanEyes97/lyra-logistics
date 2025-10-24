@@ -17,7 +17,7 @@ const customTextInputTheme = {
         md: "p-2.5 text-sm",
       },
       colors: {
-        gray: "bg-white border-white text-oxfordBlue placeholder-oxfordBlue/60 dark:placeholder-orangeWeb focus:border-blueGray focus:ring-blueGray",
+        gray: "bg-white border-white text-oxford-blue placeholder-oxford-blue/60 dark:placeholder-orange-web focus:border-blue-gray focus:ring-blue-gray",
       },
       withAddon: {
         on: "rounded-lg",
@@ -288,22 +288,22 @@ export default function CarriersForm() {
   };
 
   return (
-    <section className="bg-oxfordBlue py-40 font-lato transition-all duration-500">
+    <section className="bg-oxford-blue py-40 font-lato transition-all duration-500">
       <section className="mx-auto max-w-2xl px-4">
         {toast.visible && (
-          <Toast className="fixed bottom-4 right-0 z-50 rounded-2xl border border-orangeWeb bg-oxfordBlue text-orangeWeb transition-all duration-300 dark:border-white dark:bg-oxfordBlue md:bottom-5 md:right-3">
-            <FaUserCircle className="h-8 w-8 text-orangeWeb" />
-            <section className="ml-3 font-lato text-sm font-bold text-white dark:text-blueGray">
+          <Toast className="fixed bottom-4 right-0 z-50 rounded-2xl border border-orange-web bg-oxford-blue text-orange-web transition-all duration-300 dark:border-white dark:bg-oxford-blue md:bottom-5 md:right-3">
+            <FaUserCircle className="h-8 w-8 text-orange-web" />
+            <section className="ml-3 font-lato text-sm font-bold text-white dark:text-blue-gray">
               {toast.message}
             </section>
           </Toast>
         )}
 
         <section className="mb-8 text-center">
-          <h1 className="mb-6 text-h3 font-black text-orangeWeb md:text-h2 lg:text-h1">
+          <h1 className="mb-6 text-h3 font-black text-orange-web md:text-h2 lg:text-h1">
             Haul for us
           </h1>
-          <p className="font-lato text-base font-bold text-orangeWeb">
+          <p className="font-lato text-base font-bold text-orange-web">
             Fill out the form, and lets find out together how
           </p>
         </section>
@@ -313,7 +313,7 @@ export default function CarriersForm() {
             <Label
               htmlFor="firstName"
               value="First Name (required)"
-              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
             />
             <TextInput
               id="firstName"
@@ -330,7 +330,7 @@ export default function CarriersForm() {
             <Label
               htmlFor="lastName"
               value="Last Name (required)"
-              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
             />
             <TextInput
               id="lastName"
@@ -348,7 +348,7 @@ export default function CarriersForm() {
             <Label
               htmlFor="country"
               value="Country (required)"
-              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
             />
             <TextInput
               id="country"
@@ -365,7 +365,7 @@ export default function CarriersForm() {
             <Label
               htmlFor="MC number"
               value="MC number (required)"
-              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
             />
             <TextInput
               id="mcNumber"
@@ -382,7 +382,7 @@ export default function CarriersForm() {
             <Label
               htmlFor="email"
               value="Email (required)"
-              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
             />
             <TextInput
               id="email"
@@ -399,7 +399,7 @@ export default function CarriersForm() {
             <Label
               htmlFor="phoneNumber"
               value="Phone (required)"
-              className="mb-1 font-lato text-base font-bold text-orangeWeb dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
             />
             <TextInput
               id="phoneNumber"
@@ -418,14 +418,14 @@ export default function CarriersForm() {
                 id="acceptTerms"
                 checked={formData.acceptTerms}
                 onChange={handleChange}
-                className={`${reqFields ? "border border-conquellcot dark:border-conquellcot" : ""} text-blueGray focus:ring-blueGray dark:border-2 dark:bg-oxfordBlue`}
+                className={`${reqFields ? "border border-conquellcot dark:border-conquellcot" : ""} text-blue-gray focus:ring-blue-gray dark:border-2 dark:bg-oxford-blue`}
               />
               <Label
                 htmlFor="acceptTerms"
-                className="ml-2 font-lato text-sm font-bold text-orangeWeb dark:text-orangeWeb"
+                className="ml-2 font-lato text-sm font-bold text-orange-web dark:text-orange-web"
                 value={
                   <Link
-                    className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
+                    className="hover:text-blue-gray hover:underline dark:hover:text-blue-gray"
                     href={"/terms-of-service"}
                   >
                     Terms of Service (required)
@@ -438,14 +438,14 @@ export default function CarriersForm() {
                 id="acceptPrivacy"
                 checked={formData.acceptPrivacy}
                 onChange={handleChange}
-                className={`${reqFields ? "border border-conquellcot dark:border-conquellcot" : ""} text-blueGray focus:ring-blueGray dark:border-2 dark:bg-oxfordBlue`}
+                className={`${reqFields ? "border border-conquellcot dark:border-conquellcot" : ""} text-blue-gray focus:ring-blue-gray dark:border-2 dark:bg-oxford-blue`}
               />
               <Label
                 htmlFor="acceptPrivacy"
-                className="ml-2 font-lato text-sm font-bold text-orangeWeb dark:text-orangeWeb"
+                className="ml-2 font-lato text-sm font-bold text-orange-web dark:text-orange-web"
                 value={
                   <Link
-                    className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
+                    className="hover:text-blue-gray hover:underline dark:hover:text-blue-gray"
                     href={"/privacy-policy"}
                   >
                     Privacy Policy (required)
@@ -458,11 +458,11 @@ export default function CarriersForm() {
                 id="acceptMarketing"
                 checked={formData.acceptMarketing}
                 onChange={handleChange}
-                className="text-blueGray focus:ring-blueGray dark:border-2 dark:bg-oxfordBlue"
+                className="text-blue-gray focus:ring-blue-gray dark:border-2 dark:bg-oxford-blue"
               />
               <Label
                 htmlFor="acceptMarketing"
-                className="ml-2 font-lato text-sm font-bold text-orangeWeb dark:text-orangeWeb"
+                className="ml-2 font-lato text-sm font-bold text-orange-web dark:text-orange-web"
                 value="By checking this box, you agree to receive SMS messages about operational updates from Lyra Logistics Inc. Please refer to our privacy policy. You can reply STOP to opt-out at any time. Message and data rates may apply. 
   Messaging frequency may vary. Text HELP to +1 224-803-2959 for assistance."
               />
@@ -473,7 +473,7 @@ export default function CarriersForm() {
             <MotionDiv>
               <Button
                 as="span"
-                className="group w-full cursor-pointer items-center rounded-lg bg-orangeWeb font-lato text-bold text-white transition-all duration-300 hover:border hover:border-white hover:bg-blueGray dark:bg-orangeWeb dark:hover:bg-blueGray md:max-w-52"
+                className="group w-full cursor-pointer items-center rounded-lg bg-orange-web font-lato text-bold text-white transition-all duration-300 hover:border hover:border-white hover:bg-blue-gray dark:bg-orange-web dark:hover:bg-blue-gray md:max-w-52"
                 onClick={handleSubmit}
                 disabled={loading}
               >

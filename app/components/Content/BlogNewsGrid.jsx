@@ -61,7 +61,7 @@ function Card({ item }) {
   })();
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-orangeWeb bg-oxfordBlue shadow-sm transition-transform hover:scale-[1.02]">
+    <article className="overflow-hidden rounded-2xl border border-orange-web bg-oxford-blue shadow-xs transition-transform hover:scale-[1.02]">
       {item.coverImage && (
         <div className="p-2">
           {href ? (
@@ -87,14 +87,14 @@ function Card({ item }) {
       )}
 
       <div className="space-y-2 px-6 pb-6 pt-2">
-        <p className="font-lato text-sm text-blueGray">{dateStr}</p>
-        {item.author && <p className="font-lato text-sm text-blueGray">Author {item.author}</p>}
+        <p className="font-lato text-sm text-blue-gray">{dateStr}</p>
+        {item.author && <p className="font-lato text-sm text-blue-gray">Author {item.author}</p>}
 
-        <h3 className="font-nohemi text-lg leading-snug text-orangeWeb hover:text-blueGray">
+        <h3 className="font-nohemi text-lg leading-snug text-orange-web hover:text-blue-gray">
           {href ? <Link href={href}>{item.title}</Link> : item.title}
         </h3>
 
-        <p className="font-lato text-sm leading-6 text-blueGray">{excerpt}</p>
+        <p className="font-lato text-sm leading-6 text-blue-gray">{excerpt}</p>
       </div>
     </article>
   );
@@ -134,14 +134,14 @@ function GridCore() {
   }, [filtered, page, pageSize]);
 
   const btnBase =
-    "rounded-full px-4 py-2 font-lato transition-colors focus:outline-none disabled:opacity-60";
-  const btnActive = "bg-orangeWeb text-oxfordBlue hover:bg-blueGray hover:text-white";
-  const btnIdle = "bg-blueGray text-white hover:bg-orangeWeb hover:text-oxfordBlue";
+    "rounded-full px-4 py-2 font-lato transition-colors focus:outline-hidden disabled:opacity-60";
+  const btnActive = "bg-orange-web text-oxford-blue hover:bg-blue-gray hover:text-white";
+  const btnIdle = "bg-blue-gray text-white hover:bg-orange-web hover:text-oxford-blue";
 
   return (
-    <section className="min-h-screen w-full bg-oxfordBlue py-24">
+    <section className="min-h-screen w-full bg-oxford-blue py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <h2 className="mb-8  text-h2 text-orangeWeb md:text-4xl">Blogs & News</h2>
+        <h2 className="mb-8  text-h2 text-orange-web md:text-4xl">Blogs & News</h2>
 
         {/* filters */}
         <div className="mb-8 flex gap-4">
@@ -166,7 +166,7 @@ function GridCore() {
             Failed to load content: {String(error?.message || "Unknown error")}
           </p>
         ) : pageSlice.length === 0 ? (
-          <p className="px-4 py-8 text-center font-lato text-h3 text-blueGray">There isn't any content to show currently.</p>
+          <p className="px-4 py-8 text-center font-lato text-h3 text-blue-gray">There isn't any content to show currently.</p>
         ) : (
           <>
             {/* overlay while refetching (keeps items visible) */}
@@ -195,7 +195,7 @@ function GridCore() {
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
                   <button
                     key={n}
-                    className={`${btnBase} ${n === page ? "bg-blueGray text-white" : btnIdle} w-10`}
+                    className={`${btnBase} ${n === page ? "bg-blue-gray text-white" : btnIdle} w-10`}
                     onClick={() => setPage(n)}
                   >
                     {n}

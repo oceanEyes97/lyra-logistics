@@ -65,8 +65,8 @@ export function MissionVisionGoalClient({ sections }) {
                   className={cn(
                     "absolute text-4xl font-bold",
                     isSelected
-                      ? "text-oxfordBlue hover:text-orangeWeb dark:text-orangeWeb dark:hover:text-blueGray"
-                      : "text-blueGray hover:text-orangeWeb dark:text-blueGray dark:hover:text-orangeWeb",
+                      ? "text-oxford-blue hover:text-orange-web dark:text-orange-web dark:hover:text-blue-gray"
+                      : "text-blue-gray hover:text-orange-web dark:text-blue-gray dark:hover:text-orange-web",
                   )}
                   animate={{
                     x: position * spacing, // Adjust this value to control spacing
@@ -93,7 +93,7 @@ export function MissionVisionGoalClient({ sections }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="mx-auto max-w-md text-h4 text-oxfordBlue dark:text-white"
+              className="mx-auto max-w-md text-h4 text-oxford-blue dark:text-white"
             >
               {sections.find((s) => s.title === selected)?.text}
             </motion.p>
@@ -110,10 +110,10 @@ export function MissionVisionGoalClient({ sections }) {
                 key={section.title}
                 className="relative flex min-w-full flex-col items-center px-4"
               >
-                <h2 className="mb-4 text-h3 font-bold text-oxfordBlue dark:text-orangeWeb">
+                <h2 className="mb-4 text-h3 font-bold text-oxford-blue dark:text-orange-web">
                   {section.title}
                 </h2>
-                <p className="text-center text-lg text-oxfordBlue dark:text-white">
+                <p className="text-center text-lg text-oxford-blue dark:text-white">
                   {section.text}
                 </p>
               </div>
@@ -129,7 +129,7 @@ export function MissionVisionGoalClient({ sections }) {
               onClick={() => scrollToIndex(index)}
               className={cn(
                 "h-3 w-3 rounded-full transition-all duration-300",
-                selected === section.title ? "w-5 bg-orangeWeb" : "bg-blueGray",
+                selected === section.title ? "w-5 bg-orange-web" : "bg-blue-gray",
               )}
               aria-label={`Go to slide ${index + 1}`}
             />

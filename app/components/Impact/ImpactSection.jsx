@@ -16,10 +16,10 @@ const impactData = [
 
 export default function ImpactSection({ h2, p }) {
   return (
-    <section className="py-16 dark:bg-oxfordBlue">
+    <section className="py-16 dark:bg-oxford-blue">
       <div className="text-center">
         <AnimatedHeading>
-          <h2 className="whitespace-pre-wrap text-center font-lato text-h3 font-black text-orangeWeb xl:text-h2">
+          <h2 className="whitespace-pre-wrap text-center font-lato text-h3 font-black text-orange-web xl:text-h2">
             {h2.split("\n").map((hedding, idx) => (
               <span key={idx}>
                 {hedding}
@@ -28,7 +28,7 @@ export default function ImpactSection({ h2, p }) {
             ))}
           </h2>
         </AnimatedHeading>
-        <p className="mt-4 whitespace-pre-wrap text-center font-lato text-base font-bold text-oxfordBlue dark:text-white">
+        <p className="mt-4 whitespace-pre-wrap text-center font-lato text-base font-bold text-oxford-blue dark:text-white">
           {p.split("\n").map((paragraph, idx) => (
             <span key={idx}>
               {paragraph}

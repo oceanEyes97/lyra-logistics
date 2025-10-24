@@ -29,9 +29,9 @@ export default function ServicesSection({ h2 }) {
   ];
 
   return (
-    <section className="py-16 dark:bg-oxfordBlue">
+    <section className="py-16 dark:bg-oxford-blue">
       <AnimatedHeading>
-        <h2 className="text-center font-lato text-h2 text-orangeWeb">{h2}</h2>
+        <h2 className="text-center font-lato text-h2 text-orange-web">{h2}</h2>
       </AnimatedHeading>
 
       <ServicesCarousel services={services} />

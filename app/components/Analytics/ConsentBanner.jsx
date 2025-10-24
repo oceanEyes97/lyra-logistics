@@ -3,9 +3,9 @@ import { useState, useEffect } from "react";
 import { Modal, Button, Checkbox, Label } from "flowbite-react";
 const customModalTheme = {
   root: {
-    base: "fixed inset-x-0 top-0 z-[80] h-screen overflow-y-auto overflow-x-hidden md:inset-0 md:h-full",
+    base: "fixed inset-x-0 top-0 z-80 h-screen overflow-y-auto overflow-x-hidden md:inset-0 md:h-full",
     show: {
-      on: "flex bg-oxfordBlue bg-opacity-50 dark:bg-opacity-80",
+      on: "flex bg-oxford-blue bg-opacity-50 dark:bg-opacity-80",
       off: "hidden",
     },
     sizes: {
@@ -19,17 +19,17 @@ const customModalTheme = {
   content: {
     base: "relative h-full  w-full p-4 md:h-auto",
     inner:
-      "relative flex max-h-[90dvh] flex-col rounded-lg bg-orangeWeb shadow-lg dark:bg-oxfordBlue",
+      "relative flex max-h-[90dvh] flex-col rounded-lg bg-orange-web shadow-lg dark:bg-oxford-blue",
   },
   header: {
-    base: "flex items-start justify-between rounded-t-lg border-oxfordBlue border-b p-5 dark:border-blueGray bg-orangeWeb dark:bg-oxfordBlue",
-    title: "text-xl font-lato font-bold text-oxfordBlue dark:text-blueGray",
+    base: "flex items-start justify-between rounded-t-lg border-oxford-blue border-b p-5 dark:border-blue-gray bg-orange-web dark:bg-oxford-blue",
+    title: "text-xl font-lato font-bold text-oxford-blue dark:text-blue-gray",
   },
   body: {
     base: "flex-1 overflow-auto p-6",
   },
   footer: {
-    base: "flex items-center space-x-2 rounded-b border-t p-6 border-oxfordBlue dark:border-blueGray",
+    base: "flex items-center space-x-2 rounded-b border-t p-6 border-oxford-blue dark:border-blue-gray",
   },
 };
 
@@ -122,8 +122,8 @@ export default function ConsentBanner() {
   if (consentGiven === null) {
     return (
       <>
-        <section className="fixed bottom-0 left-0 z-[70] w-full rounded-lg p-4 text-center font-lato text-oxfordBlue transition-all duration-500 dark:text-blueGray">
-          <section className="rounded-lg bg-white px-2 py-4 dark:bg-oxfordBlue">
+        <section className="fixed bottom-0 left-0 z-70 w-full rounded-lg p-4 text-center font-lato text-oxford-blue transition-all duration-500 dark:text-blue-gray">
+          <section className="rounded-lg bg-white px-2 py-4 dark:bg-oxford-blue">
             <p className="mb-2 whitespace-pre-wrap text-wrap text-bold">
               {bannerText.cookieMessage}
             </p>
@@ -131,7 +131,7 @@ export default function ConsentBanner() {
               <Button
                 as="span"
                 onClick={() => handleConsent(true)}
-                className="group relative flex max-h-7 max-w-48 cursor-pointer items-center justify-center rounded-lg bg-oxfordBlue px-6 py-2 font-bold text-white hover:border-white hover:bg-orangeWeb dark:bg-orangeWeb dark:hover:border dark:hover:border-white dark:hover:bg-orangeWeb dark:hover:text-white md:max-h-10"
+                className="group relative flex max-h-7 max-w-48 cursor-pointer items-center justify-center rounded-lg bg-oxford-blue px-6 py-2 font-bold text-white hover:border-white hover:bg-orange-web dark:bg-orange-web dark:hover:border dark:hover:border-white dark:hover:bg-orange-web dark:hover:text-white md:max-h-10"
               >
                 <span>{bannerText.acceptAll}</span>
               </Button>
@@ -139,7 +139,7 @@ export default function ConsentBanner() {
               <Button
                 as="span"
                 onClick={() => setIsManagingPreferences(true)}
-                className="group relative flex max-h-7 max-w-60 cursor-pointer items-center justify-center rounded-lg bg-oxfordBlue px-6 py-2 font-bold text-white hover:border-white hover:bg-orangeWeb dark:bg-orangeWeb dark:hover:border dark:hover:border-white dark:hover:bg-orangeWeb dark:hover:text-white md:max-h-10"
+                className="group relative flex max-h-7 max-w-60 cursor-pointer items-center justify-center rounded-lg bg-oxford-blue px-6 py-2 font-bold text-white hover:border-white hover:bg-orange-web dark:bg-orange-web dark:hover:border dark:hover:border-white dark:hover:bg-orange-web dark:hover:text-white md:max-h-10"
               >
                 <span>{bannerText.managePreferences}</span>
               </Button>
@@ -147,7 +147,7 @@ export default function ConsentBanner() {
               <Button
                 as="span"
                 onClick={() => handleConsent(false)}
-                className="group relative flex max-h-7 max-w-48 cursor-pointer items-center justify-center rounded-lg bg-oxfordBlue px-6 py-2 font-bold text-white hover:border-white hover:bg-orangeWeb dark:bg-orangeWeb dark:hover:border dark:hover:border-white dark:hover:bg-orangeWeb dark:hover:text-white md:max-h-10"
+                className="group relative flex max-h-7 max-w-48 cursor-pointer items-center justify-center rounded-lg bg-oxford-blue px-6 py-2 font-bold text-white hover:border-white hover:bg-orange-web dark:bg-orange-web dark:hover:border dark:hover:border-white dark:hover:bg-orange-web dark:hover:text-white md:max-h-10"
               >
                 <span>{bannerText.declineAll}</span>
               </Button>
@@ -162,7 +162,7 @@ export default function ConsentBanner() {
           size="lg"
         >
           <Modal.Header>
-            <span className="text-oxfordBlue dark:text-orangeWeb">
+            <span className="text-oxford-blue dark:text-orange-web">
               {bannerText.managePreferencesTitle}
             </span>
           </Modal.Header>
@@ -173,11 +173,11 @@ export default function ConsentBanner() {
                   id="necessary"
                   checked={true}
                   disabled
-                  className="checked:bg-oxfordBlue dark:checked:bg-blueGray"
+                  className="checked:bg-oxford-blue dark:checked:bg-blue-gray"
                 />
                 <Label
                   htmlFor="necessary"
-                  className="ml-2 text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+                  className="ml-2 text-base font-bold text-oxford-blue dark:text-orange-web"
                 >
                   {bannerText.necessaryCookies}
                 </Label>
@@ -187,11 +187,11 @@ export default function ConsentBanner() {
                   id="analytics"
                   checked={consentPreferences.analytics}
                   onChange={() => togglePreference("analytics")}
-                  className="checked:bg-oxfordBlue dark:checked:bg-blueGray"
+                  className="checked:bg-oxford-blue dark:checked:bg-blue-gray"
                 />
                 <Label
                   htmlFor="analytics"
-                  className="ml-2 text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+                  className="ml-2 text-base font-bold text-oxford-blue dark:text-orange-web"
                 >
                   {bannerText.analyticsCookies}
                 </Label>
@@ -201,11 +201,11 @@ export default function ConsentBanner() {
                   id="functionality"
                   checked={consentPreferences.functionality}
                   onChange={() => togglePreference("functionality")}
-                  className="checked:bg-oxfordBlue dark:checked:bg-blueGray"
+                  className="checked:bg-oxford-blue dark:checked:bg-blue-gray"
                 />
                 <Label
                   htmlFor="functionality"
-                  className="ml-2 text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+                  className="ml-2 text-base font-bold text-oxford-blue dark:text-orange-web"
                 >
                   {bannerText.functionalityCookies}
                 </Label>
@@ -215,11 +215,11 @@ export default function ConsentBanner() {
                   id="personalization"
                   checked={consentPreferences.personalization}
                   onChange={() => togglePreference("personalization")}
-                  className="checked:bg-oxfordBlue dark:checked:bg-blueGray"
+                  className="checked:bg-oxford-blue dark:checked:bg-blue-gray"
                 />
                 <Label
                   htmlFor="personalization"
-                  className="ml-2 text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+                  className="ml-2 text-base font-bold text-oxford-blue dark:text-orange-web"
                 >
                   {bannerText.personalizationCookies}
                 </Label>
@@ -230,14 +230,14 @@ export default function ConsentBanner() {
             <Button
               as="span"
               onClick={handleSavePreferences}
-              className="cursor-pointer rounded-lg bg-oxfordBlue text-bold text-white hover:border-white hover:bg-orangeWeb dark:bg-orangeWeb dark:hover:border dark:hover:border-white dark:hover:bg-blueGray dark:hover:text-white"
+              className="cursor-pointer rounded-lg bg-oxford-blue text-bold text-white hover:border-white hover:bg-orange-web dark:bg-orange-web dark:hover:border dark:hover:border-white dark:hover:bg-blue-gray dark:hover:text-white"
             >
               {bannerText.savePreferences}
             </Button>
             <Button
               as="span"
               onClick={() => setIsManagingPreferences(false)}
-              className="cursor-pointer rounded-lg bg-blueGray text-bold text-white hover:border-white hover:bg-orangeWeb dark:bg-blueGray dark:hover:border dark:hover:border-white dark:hover:bg-orangeWeb dark:hover:text-white"
+              className="cursor-pointer rounded-lg bg-blue-gray text-bold text-white hover:border-white hover:bg-orange-web dark:bg-blue-gray dark:hover:border dark:hover:border-white dark:hover:bg-orange-web dark:hover:text-white"
             >
               {bannerText.cancel}
             </Button>

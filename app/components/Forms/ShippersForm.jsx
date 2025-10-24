@@ -27,7 +27,7 @@ const customTextInputTheme = {
         md: "p-2.5 text-sm",
       },
       colors: {
-        gray: "bg-white border-white text-oxfordBlue placeholder-oxfordBlue/60 focus:border-blueGray focus:ring-blueGray",
+        gray: "bg-white border-white text-oxford-blue placeholder-oxford-blue/60 focus:border-blue-gray focus:ring-blue-gray",
       },
       withAddon: {
         on: "rounded-lg",
@@ -37,7 +37,7 @@ const customTextInputTheme = {
   },
 };
 const customSelectTheme = {
-  base: "flex w-full rounded-lg focus:outline-none focus:ring-2 font-lato", // Remove padding from the base
+  base: "flex w-full rounded-lg focus:outline-hidden focus:ring-2 font-lato", // Remove padding from the base
   field: {
     base: "relative w-full",
     icon: {
@@ -45,7 +45,7 @@ const customSelectTheme = {
       svg: "h-5 w-5",
     },
     select: {
-      base: "block w-full border border-gray-300 bg-gray-50 text-oxfordBlue placeholder-text-oxfordBlue focus:ring-blugray dark:text-oxfordBlue dark:placeholder-text-oxfordBlue  dark:focus:ring-blugray rounded-lg",
+      base: "block w-full border border-gray-300 bg-gray-50 text-oxford-blue placeholder-text-oxfordBlue focus:ring-blugray dark:text-oxford-blue dark:placeholder-text-oxfordBlue  dark:focus:ring-blugray rounded-lg",
       withIcon: {
         on: "pl-10", // Ensure padding on the left to account for the icon
         off: "",
@@ -55,7 +55,7 @@ const customSelectTheme = {
         off: "rounded-lg",
       },
       withShadow: {
-        on: "shadow-sm dark:shadow-sm-light",
+        on: "shadow-xs dark:shadow-sm-light",
         off: "",
       },
       sizes: {
@@ -64,7 +64,7 @@ const customSelectTheme = {
         lg: "p-4 text-lg",
       },
       colors: {
-        gray: "border-gray-300 bg-gray-50 text-oxfordBlue focus:border-blueGray dark:border-oxfordblue dark:bg-white dark:text-oxfordBlue dark:placeholder-oxfordblue dark:focus:border-blueGray",
+        gray: "border-gray-300 bg-gray-50 text-oxford-blue focus:border-blue-gray dark:border-oxfordblue dark:bg-white dark:text-oxford-blue dark:placeholder-oxfordblue dark:focus:border-blue-gray",
         info: "border-cyan-500 bg-cyan-50 text-cyan-900 placeholder-cyan-700 focus:border-cyan-500 focus:ring-cyan-500 dark:border-cyan-400 dark:bg-cyan-100 dark:focus:border-cyan-500 dark:focus:ring-cyan-500",
         failure:
           "border-red-500 bg-red-50 text-red-900 placeholder-red-700 focus:border-red-500 focus:ring-red-500 dark:border-red-400 dark:bg-red-100 dark:focus:border-red-500 dark:focus:ring-red-500",
@@ -80,7 +80,7 @@ const customSelectTheme = {
 const customTextareaTheme = {
   base: "block w-full border rounded-lg disabled:cursor-not-allowed disabled:opacity-50 font-lato",
   colors: {
-    gray: "bg-white border-white text-oxfordBlue placeholder-oxfordBlue/60 focus:border-blueGray focus:ring-blueGray",
+    gray: "bg-white border-white text-oxford-blue placeholder-oxford-blue/60 focus:border-blue-gray focus:ring-blue-gray",
   },
 };
 
@@ -349,22 +349,22 @@ export default function ShippersForm() {
   };
 
   return (
-    <section className="bg-orangeWeb py-20 font-lato transition-all duration-300">
+    <section className="bg-orange-web py-20 font-lato transition-all duration-300">
       <div className="mx-auto max-w-2xl px-4">
         {toast.visible && (
-          <Toast className="fixed bottom-4 right-0 z-50 rounded-2xl border border-orangeWeb bg-oxfordBlue text-orangeWeb transition-all duration-300 dark:border-white dark:bg-oxfordBlue md:bottom-5 md:right-3">
-            <FaUserCircle className="h-8 w-8 text-orangeWeb" />
-            <div className="ml-3 font-lato text-sm font-bold text-white dark:text-blueGray">
+          <Toast className="fixed bottom-4 right-0 z-50 rounded-2xl border border-orange-web bg-oxford-blue text-orange-web transition-all duration-300 dark:border-white dark:bg-oxford-blue md:bottom-5 md:right-3">
+            <FaUserCircle className="h-8 w-8 text-orange-web" />
+            <div className="ml-3 font-lato text-sm font-bold text-white dark:text-blue-gray">
               {toast.message}
             </div>
           </Toast>
         )}
 
         <div className="mb-8 text-center">
-          <h2 className="mb-6 text-h3 font-black text-oxfordBlue md:text-h2 lg:text-h1">
+          <h2 className="mb-6 text-h3 font-black text-oxford-blue md:text-h2 lg:text-h1">
             Ship With Us
           </h2>
-          <p className="font-lato text-base font-bold text-oxfordBlue">
+          <p className="font-lato text-base font-bold text-oxford-blue">
             Please, fill in your information
           </p>
         </div>
@@ -374,7 +374,7 @@ export default function ShippersForm() {
             <Label
               htmlFor="company"
               value="Company (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-oxfordBlue"
+              className="mb-1 font-lato text-base font-bold text-oxford-blue dark:text-oxford-blue"
             />
             <TextInput
               id="company"
@@ -389,7 +389,7 @@ export default function ShippersForm() {
           </div>
           <div>
             <Label
-              className="font-lato font-bold text-oxfordBlue dark:text-oxfordBlue"
+              className="font-lato font-bold text-oxford-blue dark:text-oxford-blue"
               value="Type of Service (required)"
             />
             <Select
@@ -412,7 +412,7 @@ export default function ShippersForm() {
             <Label
               htmlFor="pickupLocation"
               value="Pickup location (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-oxfordBlue"
+              className="mb-1 font-lato text-base font-bold text-oxford-blue dark:text-oxford-blue"
             />
             <TextInput
               id="pickupLocation"
@@ -429,7 +429,7 @@ export default function ShippersForm() {
             <Label
               htmlFor="deliveryLocation"
               value="Delivery location (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-oxfordBlue"
+              className="mb-1 font-lato text-base font-bold text-oxford-blue dark:text-oxford-blue"
             />
             <TextInput
               id="deliveryLocation"
@@ -444,7 +444,7 @@ export default function ShippersForm() {
           </div>
           <div>
             <Label
-              className="font-lato font-bold text-oxfordBlue dark:text-oxfordBlue"
+              className="font-lato font-bold text-oxford-blue dark:text-oxford-blue"
               value="Pickup Date (required)"
             />
             <LyraDatePicker
@@ -462,7 +462,7 @@ export default function ShippersForm() {
             <Label
               htmlFor="email"
               value="Email (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-oxfordBlue"
+              className="mb-1 font-lato text-base font-bold text-oxford-blue dark:text-oxford-blue"
             />
             <TextInput
               id="email"
@@ -479,7 +479,7 @@ export default function ShippersForm() {
             <Label
               htmlFor="subject"
               value="Subject (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-oxfordBlue"
+              className="mb-1 font-lato text-base font-bold text-oxford-blue dark:text-oxford-blue"
             />
             <TextInput
               id="subject"
@@ -496,7 +496,7 @@ export default function ShippersForm() {
             <Label
               htmlFor="message"
               value="Message (required)"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-oxfordBlue"
+              className="mb-1 font-lato text-base font-bold text-oxford-blue dark:text-oxford-blue"
             />
             <Textarea
               id="message"
@@ -514,14 +514,14 @@ export default function ShippersForm() {
                 id="acceptTerms"
                 checked={formData.acceptTerms}
                 onChange={handleChange}
-                className={`${reqFields ? "border border-conquellcot" : ""} text-blueGray focus:ring-blueGray dark:bg-oxfordBlue`}
+                className={`${reqFields ? "border border-conquellcot" : ""} text-blue-gray focus:ring-blue-gray dark:bg-oxford-blue`}
               />
               <Label
                 htmlFor="acceptTerms"
-                className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-oxfordBlue"
+                className="ml-2 font-lato text-sm font-bold text-oxford-blue dark:text-oxford-blue"
                 value={
                   <Link
-                    className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
+                    className="hover:text-blue-gray hover:underline dark:hover:text-blue-gray"
                     href={"/terms-of-service"}
                   >
                     Terms of Service (required)
@@ -534,14 +534,14 @@ export default function ShippersForm() {
                 id="acceptPrivacy"
                 checked={formData.acceptPrivacy}
                 onChange={handleChange}
-                className={`${reqFields ? "border border-conquellcot" : ""} text-blueGray focus:ring-blueGray dark:bg-oxfordBlue`}
+                className={`${reqFields ? "border border-conquellcot" : ""} text-blue-gray focus:ring-blue-gray dark:bg-oxford-blue`}
               />
               <Label
                 htmlFor="acceptPrivacy"
-                className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-oxfordBlue"
+                className="ml-2 font-lato text-sm font-bold text-oxford-blue dark:text-oxford-blue"
                 value={
                   <Link
-                    className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
+                    className="hover:text-blue-gray hover:underline dark:hover:text-blue-gray"
                     href={"/privacy-policy"}
                   >
                     Privacy Policy (required)
@@ -554,11 +554,11 @@ export default function ShippersForm() {
                 id="acceptMarketing"
                 checked={formData.acceptMarketing}
                 onChange={handleChange}
-                className="text-blueGray focus:ring-blueGray dark:bg-oxfordBlue"
+                className="text-blue-gray focus:ring-blue-gray dark:bg-oxford-blue"
               />
               <Label
                 htmlFor="acceptMarketing"
-                className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-oxfordBlue"
+                className="ml-2 font-lato text-sm font-bold text-oxford-blue dark:text-oxford-blue"
                 value="By checking this box, you agree to receive SMS messages about operational updates from Lyra Logistics Inc. Please refer to our privacy policy. You can reply STOP to opt-out at any time. Message and data rates may apply. 
   Messaging frequency may vary. Text HELP to +1 224-803-2959 for assistance."
               />
@@ -569,7 +569,7 @@ export default function ShippersForm() {
             <MotionDiv>
               <Button
                 as="span"
-                className="group w-full cursor-pointer items-center rounded-lg bg-oxfordBlue font-lato text-bold text-white transition-all duration-300 hover:border hover:border-white hover:bg-orangeWeb disabled:bg-oxfordBlue/80 dark:bg-oxfordBlue dark:hover:bg-blueGray md:max-w-52"
+                className="group w-full cursor-pointer items-center rounded-lg bg-oxford-blue font-lato text-bold text-white transition-all duration-300 hover:border hover:border-white hover:bg-orange-web disabled:bg-oxford-blue/80 dark:bg-oxford-blue dark:hover:bg-blue-gray md:max-w-52"
                 onClick={handleSubmit}
                 disabled={loading}
               >

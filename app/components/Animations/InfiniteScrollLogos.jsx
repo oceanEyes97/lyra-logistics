@@ -7,7 +7,7 @@ const InfiniteScrollLogos = ({ logos, reverse = false }) => {
     <Marquee
       speed={75}
       gradient={false}
-      className="mx-auto mb-6 mt-4 max-w-screen-lg overflow-y-hidden"
+      className="mx-auto mb-6 mt-4 max-w-(--breakpoint-lg) overflow-y-hidden"
       direction={reverse ? "right" : "left"} // Set direction based on the reverse prop
     >
       <section className="flex gap-10">

@@ -64,7 +64,7 @@ export default function TestimonialCarouselClient({ testimonials }) {
     <div className="relative mt-10 flex flex-col items-center">
       {/* Embla Carousel */}
       <div
-        className="w-full max-w-[105rem] overflow-hidden py-8"
+        className="w-full max-w-420 overflow-hidden py-8"
         ref={emblaRef}
       >
         <div className="flex space-x-6">
@@ -96,8 +96,8 @@ export default function TestimonialCarouselClient({ testimonials }) {
             }}
             className={`h-3 w-3 rounded-full transition-all duration-300 lg:hidden ${
               currentIndex === index
-                ? "w-5 bg-oxfordBlue"
-                : "bg-blueGray hover:bg-skyBlue"
+                ? "w-5 bg-oxford-blue"
+                : "bg-blue-gray hover:bg-sky-blue"
             }`}
           ></button>
         ))}

@@ -5,7 +5,7 @@ import FadeInText from "../Animations/FadeInText";
 
 export default function ServicesHero({ h1, p }) {
   return (
-    <section className="relative h-screen max-h-[30rem]">
+    <section className="relative h-screen max-h-120">
       {/* Use ResponsiveImage to dynamically load mobile or desktop images */}
       <ResponsiveImage
         mobileSrc="/Backgrounds/services-hero-mobile.webp"
@@ -19,7 +19,7 @@ export default function ServicesHero({ h1, p }) {
           text={h1}
           tag="h1"
           delay={0.2}
-          className="mb-8 max-w-2xl font-lato text-3xl font-black text-orangeWeb md:indent-1 md:text-4xl lg:text-6xl"
+          className="mb-8 max-w-2xl font-lato text-3xl font-black text-orange-web md:indent-1 md:text-4xl lg:text-6xl"
         />
         <FadeInText
           text={p}

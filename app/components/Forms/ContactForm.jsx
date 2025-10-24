@@ -24,7 +24,7 @@ const customTextInputTheme = {
         md: "p-2.5 text-sm",
       },
       colors: {
-        gray: "bg-white border-white text-oxfordBlue placeholder-oxfordBlue/60 dark:placeholder-orangeWeb focus:border-blueGray focus:ring-blueGray",
+        gray: "bg-white border-white text-oxford-blue placeholder-oxford-blue/60 dark:placeholder-orange-web focus:border-blue-gray focus:ring-blue-gray",
       },
       withAddon: {
         on: "rounded-lg",
@@ -37,7 +37,7 @@ const customTextInputTheme = {
 const customTextareaTheme = {
   base: "block w-full border rounded-lg disabled:cursor-not-allowed disabled:opacity-50 font-lato",
   colors: {
-    gray: "bg-white border-white text-oxfordBlue placeholder-oxfordBlue/60 dark:placeholder-orangeWeb focus:border-blueGray focus:ring-blueGray",
+    gray: "bg-white border-white text-oxford-blue placeholder-oxford-blue/60 dark:placeholder-orange-web focus:border-blue-gray focus:ring-blue-gray",
   },
 };
 
@@ -297,19 +297,19 @@ export default function ContactForm() {
     <section className="py-20 font-lato">
       <div className="mx-auto max-w-2xl px-4">
         {toast.visible && (
-          <Toast className="fixed bottom-4 right-0 z-50 rounded-2xl border border-orangeWeb bg-oxfordBlue text-orangeWeb transition-all duration-300 dark:border-white dark:bg-oxfordBlue md:bottom-5 md:right-3">
-            <FaUserCircle className="h-8 w-8 text-orangeWeb" />
-            <div className="ml-3 font-lato text-sm font-bold text-white dark:text-blueGray">
+          <Toast className="fixed bottom-4 right-0 z-50 rounded-2xl border border-orange-web bg-oxford-blue text-orange-web transition-all duration-300 dark:border-white dark:bg-oxford-blue md:bottom-5 md:right-3">
+            <FaUserCircle className="h-8 w-8 text-orange-web" />
+            <div className="ml-3 font-lato text-sm font-bold text-white dark:text-blue-gray">
               {toast.message}
             </div>
           </Toast>
         )}
 
         <div className="mb-8 text-left">
-          <h2 className="mb-6 text-4xl font-bold text-oxfordBlue dark:text-orangeWeb">
+          <h2 className="mb-6 text-4xl font-bold text-oxford-blue dark:text-orange-web">
             Reach out!
           </h2>
-          <p className="font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb">
+          <p className="font-lato text-base font-bold text-oxford-blue dark:text-orange-web">
             We're here to help! Whether you have a question, need assistance, or
             just want to explore how we can work together, our team is ready to
             connect.  Don’t hesitate to drop us a message.
@@ -321,7 +321,7 @@ export default function ContactForm() {
             <Label
               htmlFor="name"
               value="Name"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-oxford-blue dark:text-orange-web"
             />
             <TextInput
               id="name"
@@ -339,7 +339,7 @@ export default function ContactForm() {
             <Label
               htmlFor="email"
               value="Email"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-oxford-blue dark:text-orange-web"
             />
             <TextInput
               id="email"
@@ -356,7 +356,7 @@ export default function ContactForm() {
             <Label
               htmlFor="phoneNumber"
               value="Phone"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-oxford-blue dark:text-orange-web"
             />
             <TextInput
               id="phoneNumber"
@@ -373,7 +373,7 @@ export default function ContactForm() {
             <Label
               htmlFor="message"
               value="Message"
-              className="mb-1 font-lato text-base font-bold text-oxfordBlue dark:text-orangeWeb"
+              className="mb-1 font-lato text-base font-bold text-oxford-blue dark:text-orange-web"
             />
             <Textarea
               id="message"
@@ -392,14 +392,14 @@ export default function ContactForm() {
                 id="acceptTerms"
                 checked={formData.acceptTerms}
                 onChange={handleChange}
-                className={`${reqFields ? "border border-conquellcot dark:border-conquellcot" : ""} text-blueGray focus:ring-blueGray dark:border-2 dark:bg-oxfordBlue`}
+                className={`${reqFields ? "border border-conquellcot dark:border-conquellcot" : ""} text-blue-gray focus:ring-blue-gray dark:border-2 dark:bg-oxford-blue`}
               />
               <Label
                 htmlFor="acceptTerms"
-                className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-orangeWeb"
+                className="ml-2 font-lato text-sm font-bold text-oxford-blue dark:text-orange-web"
                 value={
                   <Link
-                    className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
+                    className="hover:text-blue-gray hover:underline dark:hover:text-blue-gray"
                     href={"/terms-of-service"}
                   >
                     Terms of Service (required)
@@ -412,14 +412,14 @@ export default function ContactForm() {
                 id="acceptPrivacy"
                 checked={formData.acceptPrivacy}
                 onChange={handleChange}
-                className={`${reqFields ? "border border-conquellcot dark:border-conquellcot" : ""} text-blueGray focus:ring-blueGray dark:border-2 dark:bg-oxfordBlue`}
+                className={`${reqFields ? "border border-conquellcot dark:border-conquellcot" : ""} text-blue-gray focus:ring-blue-gray dark:border-2 dark:bg-oxford-blue`}
               />
               <Label
                 htmlFor="acceptPrivacy"
-                className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-orangeWeb"
+                className="ml-2 font-lato text-sm font-bold text-oxford-blue dark:text-orange-web"
                 value={
                   <Link
-                    className="hover:text-blueGray hover:underline dark:hover:text-blueGray"
+                    className="hover:text-blue-gray hover:underline dark:hover:text-blue-gray"
                     href={"/privacy-policy"}
                   >
                     Privacy Policy (required)
@@ -432,11 +432,11 @@ export default function ContactForm() {
                 id="acceptMarketing"
                 checked={formData.acceptMarketing}
                 onChange={handleChange}
-                className="text-blueGray focus:ring-blueGray dark:border-2 dark:bg-oxfordBlue"
+                className="text-blue-gray focus:ring-blue-gray dark:border-2 dark:bg-oxford-blue"
               />
               <Label
                 htmlFor="acceptMarketing"
-                className="ml-2 font-lato text-sm font-bold text-oxfordBlue dark:text-orangeWeb"
+                className="ml-2 font-lato text-sm font-bold text-oxford-blue dark:text-orange-web"
                 value="By checking this box, you agree to receive SMS messages about operational updates from Lyra Logistics Inc. Please refer to our privacy policy. You can reply STOP to opt-out at any time. Message and data rates may apply. 
   Messaging frequency may vary. Text HELP to +1 224-803-2959 for assistance."
               />
@@ -447,7 +447,7 @@ export default function ContactForm() {
             <MotionDiv>
               <Button
                 as="span"
-                className="group w-full cursor-pointer items-center rounded-lg bg-oxfordBlue font-lato text-bold text-white transition-all duration-300 hover:border hover:border-white hover:bg-orangeWeb disabled:bg-oxfordBlue/80 dark:bg-orangeWeb dark:hover:bg-blueGray md:max-w-52"
+                className="group w-full cursor-pointer items-center rounded-lg bg-oxford-blue font-lato text-bold text-white transition-all duration-300 hover:border hover:border-white hover:bg-orange-web disabled:bg-oxford-blue/80 dark:bg-orange-web dark:hover:bg-blue-gray md:max-w-52"
                 onClick={handleSubmit}
                 disabled={loading}
               >

@@ -19,7 +19,7 @@ export function PrinciplesClient({ principles, h2 }) {
           {/* Left Content */}
           <section className="max-w-sm space-y-16 xl:max-w-lg">
             {h2 && (
-              <h2 className="text-h2 font-black text-orangeWeb">
+              <h2 className="text-h2 font-black text-orange-web">
                 <AnimatedHeading>{h2}</AnimatedHeading>
               </h2>
             )}
@@ -31,18 +31,18 @@ export function PrinciplesClient({ principles, h2 }) {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.3 }}
               >
-                <h3 className="mt-4 text-h3 font-black text-oxfordBlue dark:text-white">
+                <h3 className="mt-4 text-h3 font-black text-oxford-blue dark:text-white">
                   {selected.title}
                 </h3>
-                <p className="mt-4 text-h5 text-blueGray">
+                <p className="mt-4 text-h5 text-blue-gray">
                   {selected.description}
                 </p>
                 {selected.bullets && (
                   <ul className="space-y-4 pt-4">
                     {selected.bullets.map((bullet, index) => (
                       <li key={index} className="flex items-start gap-3">
-                        <FaCheck className="mt-1 h-5 w-5 flex-shrink-0 text-orangeWeb" />
-                        <span className="text-h5 text-blueGray">{bullet}</span>
+                        <FaCheck className="mt-1 h-5 w-5 shrink-0 text-orange-web" />
+                        <span className="text-h5 text-blue-gray">{bullet}</span>
                       </li>
                     ))}
                   </ul>
@@ -63,12 +63,12 @@ export function PrinciplesClient({ principles, h2 }) {
                     className={cn(
                       "relative aspect-[2] overflow-hidden rounded-lg",
                       isSelected
-                        ? "border-4 border-blueGray dark:border-orangeWeb"
-                        : "hover:border-4 hover:border-blueGray",
+                        ? "border-4 border-blue-gray dark:border-orange-web"
+                        : "hover:border-4 hover:border-blue-gray",
                     )}
                   >
-                    <section className="absolute inset-0 flex h-full w-full items-center justify-center bg-orangeWeb p-4">
-                      <span className="text-center text-h4 font-black text-oxfordBlue">
+                    <section className="absolute inset-0 flex h-full w-full items-center justify-center bg-orange-web p-4">
+                      <span className="text-center text-h4 font-black text-oxford-blue">
                         {principle.title}
                       </span>
                     </section>
@@ -102,7 +102,7 @@ export function PrinciplesClient({ principles, h2 }) {
 
       {/* Mobile & Tablet Layout */}
       <section className="lg:hidden">
-        <h2 className="text-center text-h3 font-black text-orangeWeb">
+        <h2 className="text-center text-h3 font-black text-orange-web">
           <AnimatedHeading>{h2}</AnimatedHeading>
         </h2>
         <section className="mt-8 overflow-hidden" ref={emblaRef}>
@@ -112,10 +112,10 @@ export function PrinciplesClient({ principles, h2 }) {
                 key={principle.title}
                 className="relative min-w-full px-2"
               >
-                <h3 className="text-center text-h4 font-bold text-oxfordBlue dark:text-white">
+                <h3 className="text-center text-h4 font-bold text-oxford-blue dark:text-white">
                   {principle.title}
                 </h3>
-                <p className="mt-4 text-center text-h5 text-blueGray">
+                <p className="mt-4 text-center text-h5 text-blue-gray">
                   {principle.description}
                 </p>
                 {selected.bullets && (
@@ -125,8 +125,8 @@ export function PrinciplesClient({ principles, h2 }) {
                         key={index}
                         className="flex items-center justify-center gap-3 md:ml-2 md:justify-start"
                       >
-                        <FaCheck className="mt-1 h-5 w-5 flex-shrink-0 text-orangeWeb" />
-                        <span className="text-h5 text-blueGray">{bullet}</span>
+                        <FaCheck className="mt-1 h-5 w-5 shrink-0 text-orange-web" />
+                        <span className="text-h5 text-blue-gray">{bullet}</span>
                       </li>
                     ))}
                   </ul>
@@ -155,8 +155,8 @@ export function PrinciplesClient({ principles, h2 }) {
               className={cn(
                 "h-3 w-3 rounded-full",
                 selected.title === principle.title
-                  ? "w-5 bg-orangeWeb"
-                  : "bg-blueGray",
+                  ? "w-5 bg-orange-web"
+                  : "bg-blue-gray",
               )}
               aria-label={`Go to slide ${index + 1}`}
             />

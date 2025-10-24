@@ -3,7 +3,7 @@ import DelayedFadeIn from "../Animations/DelayedFadeIn ";
 
 export default function AboutHero({ h1 }) {
   return (
-    <section className="relative h-screen max-h-[26rem]">
+    <section className="relative h-screen max-h-104">
       {/* Use ResponsiveImage to dynamically load mobile or desktop images */}
       <ResponsiveImage
         mobileSrc="/Backgrounds/about-hero-mobile.webp"
@@ -12,7 +12,7 @@ export default function AboutHero({ h1 }) {
         blur={`blur-[6px]`}
       />
       {/* Hero Text */}
-      <section className="relative z-20 flex h-full flex-col items-center justify-center px-4 text-center text-orangeWeb md:px-0 md:pt-0">
+      <section className="relative z-20 flex h-full flex-col items-center justify-center px-4 text-center text-orange-web md:px-0 md:pt-0">
         <DelayedFadeIn
           text={h1}
           tag="h1"
