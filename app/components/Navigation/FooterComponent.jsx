@@ -10,10 +10,8 @@ import FooterLogo from "./FooterLogo";
 const theme = createTheme({
   footer: {
     root: {
-      base:
-        // solid dark bar, no rounded card, no shadow
-        "w-full bg-oxford-blue dark:bg-oxford-blue md:flex md:items-center md:justify-between",
-      container: "w-full mx-auto px-4 py-16 md:px-6", // spacing matches your site
+      base: "w-full bg-oxford-blue dark:bg-oxford-blue md:flex md:items-center md:justify-between",
+      container: "w-full mx-auto rounded-none px-4 py-16 md:px-6", // spacing matches your site
       bgDark: "bg-oxford-blue",
     },
     brand: {
