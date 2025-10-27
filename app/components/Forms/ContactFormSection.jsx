@@ -84,11 +84,13 @@ const ContactFormSection = () => {
     }));
   };
 
-  const generateEmailContent = (fd) => `<!doctype html>
+  const generateEmailContent = (formData) => {
+    return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>New Message - Contact Form</title>
 <style>
-body{font-family:Arial,sans-serif;line-height:1.6;background:#101B32;color:#fff;padding:20px}
+body{font-family:Arial,sans-serif;line-height:1.6;backgrou
+nd:#101B32;color:#fff;padding:20px}
 .container{max-width:600px;margin:0 auto;padding:20px;background:#101B32;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
 p{color:#fff!important}
 h1{color:#FDAB17;text-align:center}
@@ -107,17 +109,18 @@ a{color:#71CBE9!important;text-decoration:none;font-weight:bold}
 <p>Hello Lyra Logistics Team,</p>
 <p>A new message has been received through the contact form. Details are below:</p>
 <ul>
-  <li><strong>Name:</strong> ${fd.name}</li>
-  <li><strong>Email:</strong> <a href="mailto:${fd.email}">${fd.email}</a></li>
-  <li><strong>Phone:</strong> <a href="tel:${fd.phoneNumber}">${fd.phoneNumber}</a></li>
-  <li><strong>Company:</strong> ${fd.company}</li>
-  <li><strong>Message:</strong> ${fd.message}</li>
+  <li><strong>Name:</strong> ${formData.name}</li>
+  <li><strong>Email:</strong> <a href="mailto:${formData.email}">${formData.email}</a></li>
+  <li><strong>Phone:</strong> <a href="tel:${formData.phoneNumber}">${formData.phoneNumber}</a></li>
+  <li><strong>Company:</strong> ${formData.company}</li>
+  <li><strong>Message:</strong> ${formData.message}</li>
 </ul>
 <p>Please review the message and get in touch with the sender.</p>
-<div class="button-container"><a href="mailto:${fd.email}" class="button">Reply to Message</a></div>
+<div class="button-container"><a href="mailto:${formData.email}" class="button">Reply to Message</a></div>
 <div class="divider"></div>
 <div class="footer">&copy; 2025 Lyra Logistics. All rights reserved.</div>
 </div></body></html>`;
+  };
 
   const handleSubmit = async () => {
     setLoading(true);
@@ -262,7 +265,9 @@ a{color:#71CBE9!important;text-decoration:none;font-weight:bold}
                 value={formData.name}
                 onChange={handleChange}
                 sizing="md"
-                className={reqFields ? "border-conquellcot border-2" : ""}
+                className={
+                  reqFields ? "border-conquellcot rounded-xl border-2" : ""
+                }
               />
             </div>
 
@@ -276,7 +281,11 @@ a{color:#71CBE9!important;text-decoration:none;font-weight:bold}
                 onChange={handleChange}
                 color="gray"
                 sizing="md"
-                className={reqFields ? "border-conquellcot border-2" : ""}
+                className={
+                  reqFields
+                    ? "border-conquellcot dark:border-conquellcot rounded-xl border-2"
+                    : ""
+                }
               />
             </div>
 
@@ -290,7 +299,11 @@ a{color:#71CBE9!important;text-decoration:none;font-weight:bold}
                 onChange={handleChange}
                 color="gray"
                 sizing="md"
-                className={reqFields ? "border-conquellcot border-2" : ""}
+                className={
+                  reqFields
+                    ? "border-conquellcot dark:border-conquellcot rounded-xl border-2"
+                    : ""
+                }
               />
             </div>
 
@@ -304,7 +317,9 @@ a{color:#71CBE9!important;text-decoration:none;font-weight:bold}
                 onChange={handleChange}
                 color="gray"
                 sizing="md"
-                className={reqFields ? "border-conquellcot border-2" : ""}
+                className={
+                  reqFields ? "border-conquellcot rounded-xl border-2" : ""
+                }
               />
             </div>
 
@@ -316,7 +331,11 @@ a{color:#71CBE9!important;text-decoration:none;font-weight:bold}
                 value={formData.message}
                 onChange={handleChange}
                 color="gray"
-                className={reqFields ? "border-conquellcot border-2" : ""}
+                className={
+                  reqFields
+                    ? "border-conquellcot dark:border-conquellcot border-2"
+                    : ""
+                }
               />
             </div>
 
@@ -328,7 +347,7 @@ a{color:#71CBE9!important;text-decoration:none;font-weight:bold}
                   checked={formData.acceptTerms}
                   onChange={handleChange}
                   color="gray"
-                  className={`className="h-4 border-blue-gray/40 dark:bg-oxford-blue checked:bg-blue-gray! focus:ring-blue-gray" w-4 rounded-sm bg-white ${reqFields ? "border-conquellcot border-2" : ""}`}
+                  className={`border-blue-gray/40 dark:bg-oxford-blue checked:bg-blue-gray! focus:ring-blue-gray" h-4 w-4 rounded-sm bg-white ${reqFields ? "border-conquellcot dark:border-conquellcot border-2" : ""}`}
                 />
                 <Label htmlFor="acceptTerms" className="ml-2 text-sm font-bold">
                   <Link
@@ -347,7 +366,7 @@ a{color:#71CBE9!important;text-decoration:none;font-weight:bold}
                   checked={formData.acceptPrivacy}
                   onChange={handleChange}
                   color="gray"
-                  className={`className="h-4 border-blue-gray/40 dark:bg-oxford-blue checked:bg-blue-gray! focus:ring-blue-gray" w-4 rounded-sm bg-white ${reqFields ? "border-conquellcot border-2" : ""}`}
+                  className={`className="h-4 border-blue-gray/40 dark:bg-oxford-blue checked:bg-blue-gray! focus:ring-blue-gray" w-4 rounded-sm bg-white ${reqFields ? "border-conquellcot dark:border-conquellcot border-2" : ""}`}
                 />
                 <Label
                   htmlFor="acceptPrivacy"

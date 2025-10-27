@@ -1,31 +1,46 @@
 "use client";
 
 import { useState } from "react";
-import { TextInput, Label, Button, Checkbox, Toast } from "flowbite-react";
+import {
+  TextInput,
+  Label,
+  Button,
+  Checkbox,
+  Toast,
+  createTheme,
+  ThemeProvider,
+} from "flowbite-react";
 import { FaUserCircle } from "react-icons/fa";
 import { MdArrowForward } from "react-icons/md";
 import { createDocument } from "@/app/firebase/config";
 import MotionDiv from "../Animations/MotionDiv";
 import Link from "next/link";
 
-const customTextInputTheme = {
-  field: {
-    base: "relative w-full font-lato",
-    input: {
-      base: "block w-full border disabled:cursor-not-allowed disabled:opacity-50",
-      sizes: {
-        md: "p-2.5 text-sm",
-      },
-      colors: {
-        gray: "bg-white border-white text-oxford-blue placeholder-oxford-blue/60 dark:placeholder-orange-web focus:border-blue-gray focus:ring-blue-gray",
-      },
-      withAddon: {
-        on: "rounded-lg",
-        off: "rounded-lg",
+const carriersTheme = createTheme({
+  textInput: {
+    field: {
+      base: "relative w-full font-lato",
+      input: {
+        base: "block w-full rounded-lg border-0 transition-colors  disabled:cursor-not-allowed disabled:opacity-50",
+        sizes: { md: "p-2.5 text-sm" },
+        colors: {
+          gray: "bg-white dark:bg-white dark:text-oxford-blue border-white text-oxford-blue placeholder-oxford-blue/60 dark:placeholder-orange-web focus:border-blue-gray focus:ring-2 focus:ring-blue-gray ",
+        },
+        withAddon: { on: "rounded-lg", off: "rounded-lg" },
       },
     },
   },
-};
+  label: {
+    root: {
+      base: "mb-1 block font-lato text-base font-bold text-orange-web dark:text-orange-web",
+    },
+  },
+  toast: {
+    root: {
+      base: "flex w-full max-w-md items-center gap-3 rounded-2xl border p-4 shadow",
+    },
+  },
+});
 
 export default function CarriersForm() {
   const [formData, setFormData] = useState({
@@ -288,204 +303,238 @@ export default function CarriersForm() {
   };
 
   return (
-    <section className="bg-oxford-blue py-40 font-lato transition-all duration-500">
-      <section className="mx-auto max-w-2xl px-4">
-        {toast.visible && (
-          <Toast className="fixed bottom-4 right-0 z-50 rounded-2xl border border-orange-web bg-oxford-blue text-orange-web transition-all duration-300 dark:border-white dark:bg-oxford-blue md:bottom-5 md:right-3">
-            <FaUserCircle className="h-8 w-8 text-orange-web" />
-            <section className="ml-3 font-lato text-sm font-bold text-white dark:text-blue-gray">
-              {toast.message}
-            </section>
-          </Toast>
-        )}
+    <ThemeProvider theme={carriersTheme}>
+      <section className="bg-oxford-blue font-lato py-40 transition-all duration-500">
+        <section className="mx-auto max-w-2xl px-4">
+          {toast.visible && (
+            <Toast className="border-orange-web bg-oxford-blue dark:bg-oxford-blue text-orange-web dark:border-orange-web fixed right-0 bottom-4 z-50 rounded-2xl border transition-all duration-300 md:right-3 md:bottom-5">
+              <FaUserCircle className="text-orange-web h-8 w-8" />
+              <section className="dark:text-blue-gray ml-3 text-sm font-bold text-white">
+                {toast.message}
+              </section>
+            </Toast>
+          )}
 
-        <section className="mb-8 text-center">
-          <h1 className="mb-6 text-h3 font-black text-orange-web md:text-h2 lg:text-h1">
-            Haul for us
-          </h1>
-          <p className="font-lato text-base font-bold text-orange-web">
-            Fill out the form, and lets find out together how
-          </p>
-        </section>
-
-        <form className="space-y-4">
-          <section>
-            <Label
-              htmlFor="firstName"
-              value="First Name (required)"
-              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
-            />
-            <TextInput
-              id="firstName"
-              type="text"
-              autoComplete="true"
-              placeholder="Enter your First name"
-              value={formData.firstName || ""}
-              onChange={handleChange}
-              theme={customTextInputTheme}
-              className={`${reqFields ? "rounded-lg border border-conquellcot" : ""}`}
-            />
-          </section>
-          <section>
-            <Label
-              htmlFor="lastName"
-              value="Last Name (required)"
-              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
-            />
-            <TextInput
-              id="lastName"
-              type="text"
-              autoComplete="true"
-              placeholder="Enter your Last name"
-              value={formData.lastName || ""}
-              onChange={handleChange}
-              theme={customTextInputTheme}
-              className={`${reqFields ? "rounded-lg border border-conquellcot" : ""}`}
-            />
+          <section className="mb-8 text-center">
+            <h1 className="text-h3 text-orange-web md:text-h2 lg:text-h1 mb-6 font-black">
+              Haul for us
+            </h1>
+            <p className="text-orange-web text-base font-bold">
+              Fill out the form, and lets find out together how
+            </p>
           </section>
 
-          <section>
-            <Label
-              htmlFor="country"
-              value="Country (required)"
-              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
-            />
-            <TextInput
-              id="country"
-              type="text"
-              autoComplete="true"
-              placeholder="Enter your Country"
-              value={formData.country || ""}
-              onChange={handleChange}
-              theme={customTextInputTheme}
-              className={`${reqFields ? "rounded-lg border border-conquellcot" : ""}`}
-            />
-          </section>
-          <section>
-            <Label
-              htmlFor="MC number"
-              value="MC number (required)"
-              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
-            />
-            <TextInput
-              id="mcNumber"
-              type="text"
-              autoComplete="true"
-              placeholder="Enter your MC Number"
-              value={formData.mcNumber || ""}
-              onChange={handleChange}
-              theme={customTextInputTheme}
-              className={`${reqFields ? "rounded-lg border border-conquellcot" : ""}`}
-            />
-          </section>
-          <section>
-            <Label
-              htmlFor="email"
-              value="Email (required)"
-              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
-            />
-            <TextInput
-              id="email"
-              type="email"
-              autoComplete="true"
-              placeholder="Enter your email"
-              value={formData.email || ""}
-              onChange={handleChange}
-              theme={customTextInputTheme}
-              className={`${reqFields ? "rounded-lg border border-conquellcot" : ""}`}
-            />
-          </section>
-          <section>
-            <Label
-              htmlFor="phoneNumber"
-              value="Phone (required)"
-              className="mb-1 font-lato text-base font-bold text-orange-web dark:text-orange-web"
-            />
-            <TextInput
-              id="phoneNumber"
-              type="tel"
-              placeholder="Enter your phone number"
-              value={formData.phoneNumber || ""}
-              onChange={handleChange}
-              theme={customTextInputTheme}
-              className={`${reqFields ? "rounded-lg border border-conquellcot" : ""}`}
-            />
-          </section>
-
-          <section className="space-y-2">
-            <section className="flex items-center">
-              <Checkbox
-                id="acceptTerms"
-                checked={formData.acceptTerms}
-                onChange={handleChange}
-                className={`${reqFields ? "border border-conquellcot dark:border-conquellcot" : ""} text-blue-gray focus:ring-blue-gray dark:border-2 dark:bg-oxford-blue`}
-              />
+          <form className="space-y-4">
+            <section>
               <Label
-                htmlFor="acceptTerms"
-                className="ml-2 font-lato text-sm font-bold text-orange-web dark:text-orange-web"
-                value={
+                className="font-lato text-orange-web dark:text-orange-web mb-1 block text-base font-bold"
+                htmlFor="firstName"
+              >
+                First Name (required)
+              </Label>
+              <TextInput
+                id="firstName"
+                type="text"
+                autoComplete="true"
+                placeholder="Enter your First name"
+                value={formData.firstName}
+                onChange={handleChange}
+                color="gray"
+                sizing="md"
+                className={
+                  reqFields ? "border-conquellcot rounded-lg border-2" : ""
+                }
+              />
+            </section>
+
+            <section>
+              <Label
+                className="font-lato text-orange-web dark:text-orange-web mb-1 block text-base font-bold"
+                htmlFor="lastName"
+              >
+                Last Name (required)
+              </Label>
+              <TextInput
+                id="lastName"
+                type="text"
+                autoComplete="true"
+                placeholder="Enter your Last name"
+                value={formData.lastName}
+                onChange={handleChange}
+                color="gray"
+                sizing="md"
+                className={
+                  reqFields ? "border-conquellcot rounded-lg border-2" : ""
+                }
+              />
+            </section>
+
+            <section>
+              <Label
+                className="font-lato text-orange-web dark:text-orange-web mb-1 block text-base font-bold"
+                htmlFor="country"
+              >
+                Country (required)
+              </Label>
+              <TextInput
+                id="country"
+                type="text"
+                autoComplete="true"
+                placeholder="Enter your Country"
+                value={formData.country}
+                onChange={handleChange}
+                color="gray"
+                sizing="md"
+                className={
+                  reqFields ? "border-conquellcot rounded-lg border-2" : ""
+                }
+              />
+            </section>
+
+            <section>
+              <Label
+                className="font-lato text-orange-web dark:text-orange-web mb-1 block text-base font-bold"
+                htmlFor="mcNumber"
+              >
+                MC number (required)
+              </Label>
+              <TextInput
+                id="mcNumber"
+                type="text"
+                autoComplete="true"
+                placeholder="Enter your MC Number"
+                value={formData.mcNumber}
+                onChange={handleChange}
+                color="gray"
+                sizing="md"
+                className={
+                  reqFields ? "border-conquellcot rounded-lg border-2" : ""
+                }
+              />
+            </section>
+
+            <section>
+              <Label
+                className="font-lato text-orange-web dark:text-orange-web mb-1 block text-base font-bold"
+                htmlFor="email"
+              >
+                Email (required)
+              </Label>
+              <TextInput
+                id="email"
+                type="email"
+                autoComplete="true"
+                placeholder="Enter your email"
+                value={formData.email}
+                onChange={handleChange}
+                color="gray"
+                sizing="md"
+                className={
+                  reqFields ? "border-conquellcot rounded-lg border-2" : ""
+                }
+              />
+            </section>
+
+            <section>
+              <Label
+                className="font-lato text-orange-web dark:text-orange-web mb-1 block text-base font-bold"
+                htmlFor="phoneNumber"
+              >
+                Phone (required)
+              </Label>
+              <TextInput
+                id="phoneNumber"
+                type="tel"
+                placeholder="Enter your phone number"
+                value={formData.phoneNumber}
+                onChange={handleChange}
+                color="gray"
+                sizing="md"
+                className={
+                  reqFields ? "border-conquellcot rounded-lg border-2" : ""
+                }
+              />
+            </section>
+
+            <section className="space-y-2">
+              <section className="flex items-center">
+                <Checkbox
+                  id="acceptTerms"
+                  checked={formData.acceptTerms}
+                  onChange={handleChange}
+                  className={`border-blue-gray/40 dark:bg-oxford-blue checked:bg-blue-gray! focus:ring-blue-gray h-4 w-4 rounded-sm bg-white ${reqFields ? "border-conquellcot dark:border-conquellcot border-2" : ""}`}
+                />
+                <Label
+                  className="font-lato text-orange-web dark:text-orange-web mb-1 ml-2 block text-base font-bold"
+                  htmlFor="acceptTerms"
+                >
                   <Link
-                    className="hover:text-blue-gray hover:underline dark:hover:text-blue-gray"
-                    href={"/terms-of-service"}
+                    className="hover:text-blue-gray hover:underline"
+                    href="/terms-of-service"
                   >
                     Terms of Service (required)
                   </Link>
-                }
-              />
-            </section>
-            <section className="flex items-center">
-              <Checkbox
-                id="acceptPrivacy"
-                checked={formData.acceptPrivacy}
-                onChange={handleChange}
-                className={`${reqFields ? "border border-conquellcot dark:border-conquellcot" : ""} text-blue-gray focus:ring-blue-gray dark:border-2 dark:bg-oxford-blue`}
-              />
-              <Label
-                htmlFor="acceptPrivacy"
-                className="ml-2 font-lato text-sm font-bold text-orange-web dark:text-orange-web"
-                value={
+                </Label>
+              </section>
+
+              <section className="flex items-center">
+                <Checkbox
+                  id="acceptPrivacy"
+                  checked={formData.acceptPrivacy}
+                  onChange={handleChange}
+                  className={`dark:bg-oxford-blue checked:bg-blue-gray! focus:ring-blue-gray h-4 w-4 rounded-sm bg-white ${reqFields ? "border-conquellcot dark:border-conquellcot border-2" : ""}`}
+                />
+                <Label
+                  htmlFor="acceptPrivacy"
+                  className="font-lato text-orange-web dark:text-orange-web mb-1 ml-2 block text-base font-bold"
+                >
                   <Link
-                    className="hover:text-blue-gray hover:underline dark:hover:text-blue-gray"
-                    href={"/privacy-policy"}
+                    className="hover:text-blue-gray hover:underline"
+                    href="/privacy-policy"
                   >
                     Privacy Policy (required)
                   </Link>
-                }
-              />
-            </section>
-            <section className="flex items-center">
-              <Checkbox
-                id="acceptMarketing"
-                checked={formData.acceptMarketing}
-                onChange={handleChange}
-                className="text-blue-gray focus:ring-blue-gray dark:border-2 dark:bg-oxford-blue"
-              />
-              <Label
-                htmlFor="acceptMarketing"
-                className="ml-2 font-lato text-sm font-bold text-orange-web dark:text-orange-web"
-                value="By checking this box, you agree to receive SMS messages about operational updates from Lyra Logistics Inc. Please refer to our privacy policy. You can reply STOP to opt-out at any time. Message and data rates may apply. 
-  Messaging frequency may vary. Text HELP to +1 224-803-2959 for assistance."
-              />
-            </section>
-          </section>
+                </Label>
+              </section>
 
-          <section className="pt-4 md:mx-auto md:flex md:justify-center">
-            <MotionDiv>
-              <Button
-                as="span"
-                className="group w-full cursor-pointer items-center rounded-lg bg-orange-web font-lato text-bold text-white transition-all duration-300 hover:border hover:border-white hover:bg-blue-gray dark:bg-orange-web dark:hover:bg-blue-gray md:max-w-52"
-                onClick={handleSubmit}
-                disabled={loading}
-              >
-                <span className="flex flex-row items-center justify-center">
-                  <span className="ml-3">Submit</span>
-                  <MdArrowForward className="ml-1 mt-1 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                </span>
-              </Button>
-            </MotionDiv>
-          </section>
-        </form>
+              <section className="flex items-center gap-3">
+                <Checkbox
+                  id="acceptMarketing"
+                  className={`border-blue-gray/40 dark:bg-oxford-blue checked:bg-blue-gray! focus:ring-blue-gray h-4 w-4 rounded-sm bg-white`}
+                  checked={formData.acceptMarketing}
+                  onChange={handleChange}
+                />
+                <Label
+                  htmlFor="acceptMarketing"
+                  className="font-lato text-orange-web dark:text-orange-web mb-1 flex-1 text-base font-bold"
+                >
+                  By checking this box, you agree to receive SMS messages about
+                  operational updates from Lyra Logistics Inc. Please refer to
+                  our privacy policy. You can reply STOP to opt-out at any time.
+                  Message and data rates may apply. Messaging frequency may
+                  vary. Text HELP to +1 224-803-2959 for assistance.
+                </Label>
+              </section>
+            </section>
+
+            <section className="pt-4 md:mx-auto md:flex md:justify-center">
+              <MotionDiv>
+                <Button
+                  as="span"
+                  className="group bg-orange-web hover:bg-blue-gray dark:bg-orange-web dark:hover:bg-blue-gray w-full cursor-pointer items-center rounded-lg text-white transition-all duration-300 hover:border hover:border-white md:max-w-52"
+                  onClick={handleSubmit}
+                  disabled={loading}
+                >
+                  <span className="flex flex-row items-center justify-center">
+                    <span className="ml-3">Submit</span>
+                    <MdArrowForward className="mt-1 ml-1 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  </span>
+                </Button>
+              </MotionDiv>
+            </section>
+          </form>
+        </section>
       </section>
-    </section>
+    </ThemeProvider>
   );
 }
