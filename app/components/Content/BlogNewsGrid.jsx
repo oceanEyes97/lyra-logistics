@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
 import DOMPurify from "dompurify";
@@ -31,10 +35,10 @@ async function fetchContent() {
         d?.createdAt instanceof Date
           ? d.createdAt
           : d?.createdAt?.seconds
-          ? new Date(d.createdAt.seconds * 1000)
-          : typeof d?.createdAt === "string"
-          ? new Date(d.createdAt)
-          : undefined,
+            ? new Date(d.createdAt.seconds * 1000)
+            : typeof d?.createdAt === "string"
+              ? new Date(d.createdAt)
+              : undefined,
     }))
     .sort((a, b) => {
       const da = a.createdAt ? +new Date(a.createdAt) : 0;
@@ -49,21 +53,26 @@ function Card({ item }) {
     item.postType === "blog"
       ? `/blog/${item.slug}`
       : item.postType === "news"
-      ? `/news/${item.slug}`
-      : undefined;
+        ? `/news/${item.slug}`
+        : undefined;
 
-  const dateStr = item.createdAt ? format(new Date(item.createdAt), "dd MMMM yyyy") : "";
+  const dateStr = item.createdAt
+    ? format(new Date(item.createdAt), "dd MMMM yyyy")
+    : "";
 
   const raw = (item.shortDescription || item.content || "").trim();
   const excerpt = (() => {
-    const clean = DOMPurify.sanitize(raw, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] });
+    const clean = DOMPurify.sanitize(raw, {
+      ALLOWED_TAGS: [],
+      ALLOWED_ATTR: [],
+    });
     return clean.length > 160 ? clean.slice(0, 160) + "…" : clean;
   })();
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-orange-web bg-oxford-blue shadow-xs transition-transform hover:scale-[1.02]">
+    <article className="border-orange-web bg-oxford-blue space-y-2 overflow-hidden rounded-2xl border shadow-xs transition-transform hover:scale-[1.02]">
       {item.coverImage && (
-        <div className="p-2">
+        <div className="">
           {href ? (
             <Link href={href}>
               <Image
@@ -71,7 +80,7 @@ function Card({ item }) {
                 alt={item.coverImageAlt || item.title}
                 width={800}
                 height={500}
-                className="h-56 w-full rounded-xl object-cover"
+                className="h-56 w-full rounded-t-xl object-cover"
               />
             </Link>
           ) : (
@@ -86,15 +95,19 @@ function Card({ item }) {
         </div>
       )}
 
-      <div className="space-y-2 px-6 pb-6 pt-2">
-        <p className="font-lato text-sm text-blue-gray">{dateStr}</p>
-        {item.author && <p className="font-lato text-sm text-blue-gray">Author {item.author}</p>}
+      <div className="space-y-2 px-6 pt-2 pb-6">
+        <p className="font-lato text-blue-gray text-sm">{dateStr}</p>
+        {item.author && (
+          <p className="font-lato text-blue-gray text-sm">
+            Author {item.author}
+          </p>
+        )}
 
-        <h3 className="font-nohemi text-lg leading-snug text-orange-web hover:text-blue-gray">
+        <h3 className="font-lato text-orange-web hover:text-blue-gray text-lg leading-snug">
           {href ? <Link href={href}>{item.title}</Link> : item.title}
         </h3>
 
-        <p className="font-lato text-sm leading-6 text-blue-gray">{excerpt}</p>
+        <p className="font-lato text-blue-gray text-sm leading-6">{excerpt}</p>
       </div>
     </article>
   );
@@ -114,14 +127,21 @@ function GridCore() {
     return () => window.removeEventListener("resize", compute);
   }, []);
 
-  const { data: items = [], isLoading, isFetching, isError, error } = useQuery({
+  const {
+    data: items = [],
+    isLoading,
+    isFetching,
+    isError,
+    error,
+  } = useQuery({
     queryKey: ["content"],
     queryFn: fetchContent,
     keepPreviousData: true,
   });
 
   const filtered = useMemo(
-    () => (filter === "all" ? items : items.filter((i) => i.postType === filter)),
+    () =>
+      filter === "all" ? items : items.filter((i) => i.postType === filter),
     [items, filter],
   );
 
@@ -135,13 +155,17 @@ function GridCore() {
 
   const btnBase =
     "rounded-full px-4 py-2 font-lato transition-colors focus:outline-hidden disabled:opacity-60";
-  const btnActive = "bg-orange-web text-oxford-blue hover:bg-blue-gray hover:text-white";
-  const btnIdle = "bg-blue-gray text-white hover:bg-orange-web hover:text-oxford-blue";
+  const btnActive =
+    "bg-orange-web text-oxford-blue hover:bg-blue-gray hover:text-white";
+  const btnIdle =
+    "bg-blue-gray text-white hover:bg-orange-web hover:text-oxford-blue";
 
   return (
-    <section className="min-h-screen w-full bg-oxford-blue py-24">
+    <section className="bg-oxford-blue min-h-screen w-full py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <h2 className="mb-8  text-h2 text-orange-web md:text-4xl">Blogs & News</h2>
+        <h2 className="text-h2 text-orange-web mb-8 md:text-4xl">
+          Blogs & News
+        </h2>
 
         {/* filters */}
         <div className="mb-8 flex gap-4">
@@ -162,24 +186,28 @@ function GridCore() {
             <LoadingSpiner />
           </div>
         ) : isError ? (
-          <p className="px-4 py-8 text-center font-lato text-red-500">
+          <p className="font-lato px-4 py-8 text-center text-red-500">
             Failed to load content: {String(error?.message || "Unknown error")}
           </p>
         ) : pageSlice.length === 0 ? (
-          <p className="px-4 py-8 text-center font-lato text-h3 text-blue-gray">There isn't any content to show currently.</p>
+          <p className="font-lato text-h3 text-blue-gray px-4 py-8 text-center">
+            There isn't any content to show currently.
+          </p>
         ) : (
           <>
-            {/* overlay while refetching (keeps items visible) */}
-            {isFetching && !isLoading && (
-              <div className="pointer-events-none z-10 grid place-items-center bg-black/10">
-                <LoadingSpiner />
-              </div>
-            )}
+            <div className="relative">
+              {/* overlay while refetching (keeps items visible) */}
+              {isFetching && !isLoading && (
+                <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center bg-black/20 backdrop-blur-[1px]">
+                  <LoadingSpiner />
+                </div>
+              )}
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
-              {pageSlice.map((item) => (
-                <Card key={item.id || item.slug} item={item} />
-              ))}
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+                {pageSlice.map((item, index) => (
+                  <Card key={index || item.slug} item={item} />
+                ))}
+              </div>
             </div>
 
             {/* pagination */}
@@ -192,15 +220,17 @@ function GridCore() {
                 >
                   Previous
                 </button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-                  <button
-                    key={n}
-                    className={`${btnBase} ${n === page ? "bg-blue-gray text-white" : btnIdle} w-10`}
-                    onClick={() => setPage(n)}
-                  >
-                    {n}
-                  </button>
-                ))}
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (n) => (
+                    <button
+                      key={n}
+                      className={`${btnBase} ${n === page ? "bg-blue-gray text-white" : btnIdle} w-10`}
+                      onClick={() => setPage(n)}
+                    >
+                      {n}
+                    </button>
+                  ),
+                )}
                 <button
                   className={`${btnBase} ${btnActive}`}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
