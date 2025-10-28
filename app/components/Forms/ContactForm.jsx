@@ -415,7 +415,9 @@ export default function ContactForm() {
                 onChange={handleChange}
                 color="gray"
                 className={
-                  reqFields ? "border-conquellcot rounded-lg border-2" : ""
+                  reqFields
+                    ? "border-conquellcot dark:border-conquellcot rounded-lg border-2"
+                    : ""
                 }
               />
             </div>
