@@ -85,41 +85,110 @@ const ContactFormSection = () => {
   };
 
   const generateEmailContent = (formData) => {
-    return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>New Message - Contact Form</title>
-<style>
-body{font-family:Arial,sans-serif;line-height:1.6;backgrou
-nd:#101B32;color:#fff;padding:20px}
-.container{max-width:600px;margin:0 auto;padding:20px;background:#101B32;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
-p{color:#fff!important}
-h1{color:#FDAB17;text-align:center}
-.divider{border-top:2px solid #FDAB17;margin:15px 0}
-ul{list-style:none;padding:0}
-ul li{margin-bottom:8px;color:#fff}
-ul li strong{color:#FDAB17}
-a{color:#71CBE9!important;text-decoration:none;font-weight:bold}
-.button-container{text-align:center;margin-top:20px}
-.button{display:inline-block;padding:12px 24px;background:#FDAB17;color:#101B32!important;text-decoration:none;font-weight:bold;border-radius:24px;border:2px solid #FDAB17;transition:.3s}
-.button:hover{background:#101B32;color:#FDAB17!important;border:2px solid #FDAB17}
-.footer{margin-top:20px;text-align:center;font-size:12px;color:#71CBE9}
-</style></head><body>
-<div class="container">
-<h1>New Message - Contact Form</h1><div class="divider"></div>
-<p>Hello Lyra Logistics Team,</p>
-<p>A new message has been received through the contact form. Details are below:</p>
-<ul>
-  <li><strong>Name:</strong> ${formData.name}</li>
-  <li><strong>Email:</strong> <a href="mailto:${formData.email}">${formData.email}</a></li>
-  <li><strong>Phone:</strong> <a href="tel:${formData.phoneNumber}">${formData.phoneNumber}</a></li>
-  <li><strong>Company:</strong> ${formData.company}</li>
-  <li><strong>Message:</strong> ${formData.message}</li>
-</ul>
-<p>Please review the message and get in touch with the sender.</p>
-<div class="button-container"><a href="mailto:${formData.email}" class="button">Reply to Message</a></div>
-<div class="divider"></div>
-<div class="footer">&copy; 2025 Lyra Logistics. All rights reserved.</div>
-</div></body></html>`;
+    return `
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>New Message - Contact Form</title>
+        <style>
+          body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #101B32; /* Oxford Blue */
+            color: #FFFFFF;
+            padding: 20px;
+          }
+          .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #101B32; /* Oxford Blue */
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+          }
+          p
+          {
+            color: #FFFFFF !important;
+          }
+          h1 {
+            color: #FDAB17; /* Orange Web */
+            text-align: center;
+          }
+          .divider {
+            border-top: 2px solid #FDAB17;
+            margin: 15px 0;
+          }
+          ul {
+            list-style: none;
+            padding: 0;
+          }
+          ul li {
+            margin-bottom: 8px;
+            color: #FFFFFF;
+          }
+          ul li strong {
+            color: #FDAB17;
+          }
+          a {
+            color: #71CBE9 !important;
+            text-decoration: none;
+            font-weight: bold;
+          }
+          .button-container {
+            text-align: center;
+            margin-top: 20px;
+          }
+          .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #FDAB17;
+            color: #101B32 !important; /* Ensures correct text color */
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 24px;
+            border: 2px solid #FDAB17;
+            transition: all 0.3s ease;
+          }
+          .button:hover {
+            background-color: #101B32;
+            color: #FDAB17 !important; /* Ensures hover text remains orange */
+            border: 2px solid #FDAB17;
+          }
+          .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #71CBE9;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <h1>New Message - Contact Form</h1>
+          <div class="divider"></div>
+          <p>Hello Lyra Logistics Team,</p>
+          <p>A new message has been received through the contact form. Details are below:</p>
+          <ul>
+            <li><strong>Name:</strong> ${formData.name}</li>
+            <li><strong>Email:</strong> <a href="mailto:${formData.email}">${formData.email}</a></li>
+            <li><strong>Phone:</strong> <a href="tel:${formData.phoneNumber}">${formData.phoneNumber}</a></li>
+            <li><strong>Company:</strong> ${formData.company}</li>
+            <li><strong>Message:</strong> ${formData.message}</li>
+          </ul>
+          <p>Please review the message and get in touch with the sender.</p>
+          <div class="button-container">
+            <a href="mailto:${formData.email}" class="button">Reply to Message</a>
+          </div>
+          <div class="divider"></div>
+          <div class="footer">
+            &copy; 2025 Lyra Logistics. All rights reserved.
+          </div>
+        </div>
+      </body>
+      </html>
+    `;
   };
 
   const handleSubmit = async () => {
