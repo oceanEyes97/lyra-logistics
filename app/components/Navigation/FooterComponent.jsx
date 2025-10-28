@@ -6,7 +6,6 @@ import FooterColumns from "./FooterColums";
 import FooterBottom from "./FooterBottom";
 import FooterLogo from "./FooterLogo";
 
-// only override what's needed from Flowbite's default
 const theme = createTheme({
   footer: {
     root: {
