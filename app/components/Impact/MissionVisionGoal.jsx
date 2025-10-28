@@ -17,7 +17,7 @@ const sections = [
 
 export default function MissionVisionGoal() {
   return (
-    <section className="relative overflow-hidden py-16 font-lato transition-all duration-300 dark:bg-oxfordBlue">
+    <section className="relative overflow-hidden py-16 font-lato transition-all duration-300 dark:bg-oxford-blue">
       <MissionVisionGoalClient sections={sections} />
     </section>
   );

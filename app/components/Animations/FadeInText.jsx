@@ -13,7 +13,7 @@ const FadeInText = ({ text, tag: Tag = "span", className }) => {
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
-      <Tag className="relative z-10 break-words px-2 text-center">{text}</Tag>
+      <Tag className="relative z-10 wrap-break-word px-2 text-center">{text}</Tag>
     </motion.div>
   );
 };

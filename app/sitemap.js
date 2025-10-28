@@ -31,6 +31,12 @@ export default function sitemap() {
       priority: 0.7,
     },
     {
+      url: "https://lyralogistics.com/insights",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: "https://lyralogistics.com/contact",
       lastModified: new Date(),
       changeFrequency: "yearly",

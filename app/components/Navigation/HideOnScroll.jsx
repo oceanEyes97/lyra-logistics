@@ -23,7 +23,7 @@ export default function HideOnScroll({ children }) {
 
   return (
     <div
-      className={`fixed left-0 top-0 z-50 w-full bg-oxfordBlue shadow-lg transition-transform duration-300 ${
+      className={`fixed left-0 top-0 z-50 w-full bg-oxford-blue shadow-lg transition-transform duration-300 ${
         isHidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >

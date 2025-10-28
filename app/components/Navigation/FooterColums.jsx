@@ -13,15 +13,15 @@ const navigationLinks = [
 
 export default function FooterColumns() {
   return (
-    <section className="mx-auto grid w-full max-w-5xl grid-cols-1 justify-items-center gap-12 font-lato md:grid-cols-2 md:px-10">
+    <section className="font-lato mx-auto grid w-full max-w-5xl grid-cols-1 justify-items-center gap-12 md:grid-cols-2 md:px-10">
       {/* Contact Section */}
       <section className="text-center md:text-left">
         <h3 className="mb-6 text-base text-white">Contact us!</h3>
-        <section className="space-y-4 text-sm text-white">
+        <section className="space-y-4 text-base text-white">
           <section>
             <Link
               href="tel:+12248032959"
-              className="text-orangeWeb hover:text-blueGray"
+              className="text-orange-web hover:text-blue-gray"
             >
               <MotionDiv>+1 224-803-2959</MotionDiv>
             </Link>
@@ -29,7 +29,7 @@ export default function FooterColumns() {
           <section>
             <Link
               href="mailto:partnerships@lyralogistics.com"
-              className="text-orangeWeb hover:text-blueGray"
+              className="text-orange-web hover:text-blue-gray"
             >
               <MotionDiv>partnerships@lyralogistics.com</MotionDiv>
             </Link>
@@ -43,12 +43,12 @@ export default function FooterColumns() {
 
       {/* Navigation Links */}
       <section>
-        <section className="grid grid-cols-1 gap-4 text-center text-sm md:text-left">
+        <section className="grid grid-cols-1 gap-4 text-center text-base md:text-left">
           {navigationLinks.map((link) => (
             <Link
               key={link.title}
               href={link.href}
-              className="text-white transition-colors hover:text-orangeWeb"
+              className="hover:text-orange-web text-white transition-colors"
             >
               {link.title}
             </Link>

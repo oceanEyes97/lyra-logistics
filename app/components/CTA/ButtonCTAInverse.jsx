@@ -7,7 +7,7 @@ const ButtonCTAInverse = ({ CTA, link, style }) => {
     <section>
       <Button
         href={link}
-        className={`group max-w-52 items-center rounded-lg bg-orangeWeb font-lato text-bold text-white transition-all duration-300 hover:bg-oxfordBlue dark:bg-oxfordBlue dark:hover:bg-blueGray md:flex ${style}`}
+        className={`group max-w-52 items-center rounded-lg bg-orange-web font-lato text-bold text-white transition-all duration-300 hover:bg-oxford-blue dark:bg-oxford-blue dark:hover:bg-blue-gray md:flex ${style}`}
       >
         <MotionDiv>
           <span className="flex flex-row">

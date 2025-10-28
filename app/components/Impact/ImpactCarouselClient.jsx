@@ -65,7 +65,7 @@ export default function ImpactCarouselClient({ impactData }) {
       <div className="w-full max-w-md overflow-hidden" ref={emblaRef}>
         <div className="flex">
           {impactData.map((item, index) => (
-            <div key={index} className="min-w-full flex-shrink-0">
+            <div key={index} className="min-w-full shrink-0">
               <ImpactCard value={item.value} description={item.description} />
             </div>
           ))}
@@ -84,8 +84,8 @@ export default function ImpactCarouselClient({ impactData }) {
             }}
             className={`h-3 w-3 rounded-full transition-all duration-300 ${
               currentIndex === index
-                ? "w-5 bg-orangeWeb"
-                : "bg-blueGray hover:bg-skyBlue"
+                ? "w-5 bg-orange-web"
+                : "bg-blue-gray hover:bg-sky-blue"
             }`}
           ></button>
         ))}

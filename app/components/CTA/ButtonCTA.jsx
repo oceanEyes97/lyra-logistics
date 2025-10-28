@@ -7,7 +7,7 @@ const ButtonCTA = ({ CTA, link, style }) => {
     <section>
       <Button
         href={link}
-        className={`group max-w-52 items-center rounded-lg bg-oxfordBlue font-lato text-bold text-white transition-all duration-300 hover:bg-orangeWeb dark:bg-orangeWeb dark:hover:bg-blueGray md:flex ${style}`}
+        className={`group max-w-52 items-center rounded-lg bg-oxford-blue font-lato text-bold text-white transition-all duration-300 hover:bg-orange-web dark:bg-orange-web dark:hover:bg-blue-gray md:flex ${style}`}
       >
         <MotionDiv>
           <span className="flex flex-row">

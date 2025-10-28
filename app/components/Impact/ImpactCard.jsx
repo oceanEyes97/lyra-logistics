@@ -5,9 +5,9 @@ export default function ImpactCard({ value, description }) {
     <div className="text-center">
       <AnimatedCounter
         value={value}
-        style={`text-oxfordBlue dark:text-orangeWeb font-bold text-h3 xl:text-h2`}
+        style={`text-oxford-blue dark:text-orange-web font-bold text-h3 xl:text-h2`}
       />
-      <p className="break mt-2 whitespace-pre-wrap text-wrap font-lato text-base text-blueGray">
+      <p className="break mt-2 whitespace-pre-wrap text-wrap font-lato text-base text-blue-gray">
         {description.split("\n").map((description, idx) => (
           <span key={idx}>
             {description}

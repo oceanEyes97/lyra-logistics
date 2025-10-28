@@ -34,9 +34,9 @@ export default function TestimonialSection({ h2 }) {
   ];
 
   return (
-    <section className="bg-orangeWeb py-16">
+    <section className="bg-orange-web py-16">
       <AnimatedHeading>
-        <h2 className="text-center font-lato text-h3 text-oxfordBlue md:text-h2">
+        <h2 className="text-center font-lato text-h3 text-oxford-blue md:text-h2">
           {h2}
         </h2>
       </AnimatedHeading>

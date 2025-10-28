@@ -7,18 +7,18 @@ import { FooterCopyright } from "flowbite-react";
 export default function FooterBottom() {
   return (
     <section className="mt-12 w-full pt-8">
-      <section className="grid grid-cols-1 justify-items-center gap-4 font-lato md:mx-auto md:max-w-6xl md:grid-cols-4">
+      <section className="font-lato grid grid-cols-1 justify-items-center gap-4 md:mx-auto md:max-w-6xl md:grid-cols-4">
         <section>
           <Link
             href="/privacy-policy"
-            className="text-sm text-white hover:text-orangeWeb"
+            className="hover:text-orange-web text-base text-white"
           >
             <MotionDiv>Privacy Policy</MotionDiv>
           </Link>
         </section>
         <section>
           <FooterCopyright
-            className="text-white hover:text-orangeWeb dark:text-white dark:hover:text-orangeWeb"
+            className="hover:text-orange-web dark:hover:text-orange-web text-white dark:text-white"
             href="/"
             by="Lyra Logistics™"
             year={2024}
@@ -27,7 +27,7 @@ export default function FooterBottom() {
         <section>
           <Link
             href="/terms-of-service"
-            className="text-sm text-white hover:text-orangeWeb"
+            className="hover:text-orange-web text-base text-white"
           >
             <MotionDiv>Terms and Conditions</MotionDiv>
           </Link>
@@ -39,10 +39,10 @@ export default function FooterBottom() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="instagram social icon"
-            className="text-white hover:text-orangeWeb"
+            className="hover:text-orange-web text-white"
           >
             <MotionDiv>
-              <BiLogoInstagram className="text-blueGray" size={30} />
+              <BiLogoInstagram className="text-blue-gray" size={30} />
             </MotionDiv>
           </Link>
           <Link
@@ -50,11 +50,11 @@ export default function FooterBottom() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="linkedin social icon"
-            className="text-white hover:text-orangeWeb"
+            className="hover:text-orange-web text-white"
           >
             <MotionDiv>
               <TiSocialLinkedin
-                className="rounded-[4px] border-2 border-blueGray text-blueGray"
+                className="border-blue-gray text-blue-gray rounded-sm border-2"
                 size={25}
               />
             </MotionDiv>

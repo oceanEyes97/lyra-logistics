@@ -12,7 +12,7 @@ export default function ServicesCarousel({ services }) {
         <ButtonCTAInverse
           CTA={`Our Services`}
           link={`/services`}
-          style={`dark:bg-orangeWeb`}
+          style={`dark:bg-orange-web`}
         />
       </section>
     </section>

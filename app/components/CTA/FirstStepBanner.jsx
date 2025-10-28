@@ -9,7 +9,7 @@ import ResponsiveImage from "../Hero/ResponsiveImage";
 export default function FirstStepBanner({ h2 }) {
   return (
     <Suspense fallback={<LoadingSpiner />}>
-      <section className="relative h-screen max-h-[25rem]">
+      <section className="relative h-screen max-h-100">
         {/* Use ResponsiveImage to dynamically load mobile or desktop images */}
         <ResponsiveImage
           mobileSrc="/Backgrounds/first-step-mobile.webp"
@@ -17,7 +17,7 @@ export default function FirstStepBanner({ h2 }) {
           alt="First Step Image"
         />
         {/* Hero Text */}
-        <section className="relative z-20 flex h-full flex-col items-center justify-center px-4 text-center text-oxfordBlue">
+        <section className="relative z-20 flex h-full flex-col items-center justify-center px-4 text-center text-oxford-blue">
           <section className="flex w-full max-w-7xl flex-col items-center justify-center rounded-lg bg-white/60 px-8 py-12">
             <DelayedFadeIn
               text={h2}

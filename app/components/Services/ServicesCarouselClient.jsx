@@ -63,7 +63,7 @@ export default function ServicesCarouselClient({ services }) {
   return (
     <div className="relative mt-10 flex flex-col items-center">
       {/* Embla Carousel */}
-      <div className="w-full max-w-[105rem] overflow-hidden" ref={emblaRef}>
+      <div className="w-full max-w-420 overflow-hidden" ref={emblaRef}>
         <div className="flex space-x-6">
           {/* Ensures spacing between slides */}
           {slides.map((slide, index) => (
@@ -93,8 +93,8 @@ export default function ServicesCarouselClient({ services }) {
             }}
             className={`h-3 w-3 rounded-full transition-all duration-300 lg:hidden ${
               currentIndex === index
-                ? "w-5 bg-orangeWeb"
-                : "bg-blueGray hover:bg-skyBlue"
+                ? "w-5 bg-orange-web"
+                : "bg-blue-gray hover:bg-sky-blue"
             }`}
           ></button>
         ))}

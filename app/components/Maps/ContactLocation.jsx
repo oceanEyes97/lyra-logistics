@@ -12,17 +12,17 @@ const ContactLocation = ({ location }) => {
           <GoogleMapComponent location={location} />
         </AnimatedImage>
 
-        <section className="mt-4 flex flex-col space-y-1 text-left text-oxfordBlue dark:text-orangeWeb">
+        <section className="mt-4 flex flex-col space-y-1 text-left text-oxford-blue dark:text-orange-web">
           <h3 className="text-h5">{location.address}</h3>
           <p className="text-base">{location.workingHours}</p>
           <Link
-            className="text-base hover:text-blueGray"
+            className="text-base hover:text-blue-gray"
             href={`tel:${location.phoneNumber}`}
           >
             <MotionDiv>{location.phoneNumber}</MotionDiv>
           </Link>
           <Link
-            className="text-base hover:text-blueGray"
+            className="text-base hover:text-blue-gray"
             href={`mailto:${location.email}`}
           >
             <MotionDiv>{location.email}</MotionDiv>

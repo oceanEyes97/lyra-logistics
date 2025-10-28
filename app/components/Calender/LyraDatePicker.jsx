@@ -36,7 +36,7 @@ export default function LyraDatePicker({ selectedDate, onChange, required }) {
       {/* Input-like Button */}
       <PopoverButton
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-left text-oxfordBlue focus:border-blueGray focus:ring-2 focus:ring-blueGray dark:border-gray-300 dark:bg-white dark:text-oxfordBlue"
+        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-left text-oxford-blue focus:border-blue-gray focus:ring-2 focus:ring-blue-gray dark:border-gray-300 dark:bg-white dark:text-oxford-blue"
       >
         {selectedDate ? dayjs(selectedDate).format("MM/DD/YYYY") : "MM/DD/YYYY"}
       </PopoverButton>
@@ -54,13 +54,13 @@ export default function LyraDatePicker({ selectedDate, onChange, required }) {
       >
         <PopoverPanel
           static // Prevents panel from disappearing before state updates
-          className="absolute z-50 mt-2 w-72 rounded-lg bg-oxfordBlue p-4 text-orangeWeb shadow-lg"
+          className="absolute z-50 mt-2 w-72 rounded-lg bg-oxford-blue p-4 text-orange-web shadow-lg"
         >
           <div className="flex items-center justify-between pb-2">
             <button
               type="button"
               onClick={() => changeMonth(-1)}
-              className="rounded-md p-2 hover:bg-blueGray"
+              className="rounded-md p-2 hover:bg-blue-gray"
             >
               <ChevronLeftIcon className="h-5 w-5" />
             </button>
@@ -68,7 +68,7 @@ export default function LyraDatePicker({ selectedDate, onChange, required }) {
             <button
               type="button"
               onClick={() => changeMonth(1)}
-              className="rounded-md p-2 hover:bg-blueGray"
+              className="rounded-md p-2 hover:bg-blue-gray"
             >
               <ChevronRightIcon className="h-5 w-5" />
             </button>
@@ -96,8 +96,8 @@ export default function LyraDatePicker({ selectedDate, onChange, required }) {
                   }}
                   className={`flex h-10 w-10 items-center justify-center rounded-md transition-all ${
                     selectedDate && dayjs(selectedDate).date() === day
-                      ? "bg-blueGray font-bold text-white"
-                      : "hover:bg-orangeWeb hover:text-white"
+                      ? "bg-blue-gray font-bold text-white"
+                      : "hover:bg-orange-web hover:text-white"
                   }`}
                 >
                   {day}

@@ -18,22 +18,22 @@ const data = [
 
 export default function AboutUsStats() {
   return (
-    <section className="mx-auto px-6 py-12 transition-all duration-300 dark:bg-oxfordBlue md:px-12 md:py-20 lg:px-20 lg:py-28 xl:px-40">
+    <section className="mx-auto px-6 py-12 transition-all duration-300 dark:bg-oxford-blue md:px-12 md:py-20 lg:px-20 lg:py-28 xl:px-40">
       {/* Main Grid Container */}
       <div className="grid gap-10 lg:grid-cols-2">
         {/* Left Side - Text Section */}
         <div className="space-y-6 font-lato">
-          <h2 className="text-h2 font-black text-orangeWeb sm:text-4xl">
+          <h2 className="text-h2 font-black text-orange-web sm:text-4xl">
             <AnimatedHeading>Who are we?</AnimatedHeading>
           </h2>
-          <p className="text-base text-oxfordBlue dark:text-white">
+          <p className="text-base text-oxford-blue dark:text-white">
             Lyra Logistics is a freight brokerage company specializing in
             providing tailored logistics solutions. We connect shippers with a
             reliable network of carriers, utilizing advanced tracking systems
             for shipment transparency, and optimizing supply chain operations
             for efficiency.
           </p>
-          <p className="text-lg font-bold text-oxfordBlue dark:text-white">
+          <p className="text-lg font-bold text-oxford-blue dark:text-white">
             Our focus is on building strong partnerships, ensuring that clients
             receive personalized services suited to their unique transportation
             needs.
@@ -46,10 +46,10 @@ export default function AboutUsStats() {
             // Define background colors based on index positions
             const bgColor =
               index === 0
-                ? "bg-oxfordBlue dark:bg-white"
+                ? "bg-oxford-blue dark:bg-white"
                 : index === 5
-                  ? "bg-blueGray"
-                  : "bg-orangeWeb";
+                  ? "bg-blue-gray"
+                  : "bg-orange-web";
 
             // Define column spans based on index and screen size
             const colSpan =
@@ -75,10 +75,10 @@ export default function AboutUsStats() {
                 <div className="text-center">
                   <AnimatedCounter
                     value={item.value}
-                    style={`${index === 0 ? "text-orangeWeb dark:text-oxfordBlue" : "text-oxfordBlue"} font-black text-h3 md:text-h2 xl:text-h1`}
+                    style={`${index === 0 ? "text-orange-web dark:text-oxford-blue" : "text-oxford-blue"} font-black text-h3 md:text-h2 xl:text-h1`}
                   />
                   <p
-                    className={`mt-2 text-sm font-bold ${index === 0 ? "text-white dark:text-oxfordBlue" : "text-white"}`}
+                    className={`mt-2 text-sm font-bold ${index === 0 ? "text-white dark:text-oxford-blue" : "text-white"}`}
                   >
                     {item.label}
                   </p>
