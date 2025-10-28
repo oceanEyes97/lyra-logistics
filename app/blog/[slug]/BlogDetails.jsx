@@ -130,6 +130,8 @@ const BlogDetails = ({ params }) => {
           <AnimatedButton>
             <section className="mx-auto grid place-content-center md:place-content-end">
               <Button
+                as="a"
+                target="_blank"
                 href={blogDetails.btnLink}
                 className="bg-orange-web text-dark-purple hover:bg-blue-gray dark:bg-blue-gray dark:hover:bg-orange-web dark:hover:text-oxford-blue group font-lato grid-rows-2 gap-0.5 rounded-2xl pl-8 font-bold hover:text-white dark:text-white"
               >
