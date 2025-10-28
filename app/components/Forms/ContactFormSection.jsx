@@ -307,7 +307,7 @@ const ContactFormSection = () => {
       <section className="bg-orange-web font-lato py-20 transition-all duration-300">
         <div className="mx-auto max-w-2xl px-4">
           {toast.visible && (
-            <Toast className="border-orange-web bg-oxford-blue text-orange-web fixed right-0 bottom-4 z-50 border md:right-3 md:bottom-5">
+            <Toast className="border-orange-web bg-oxford-blue dark:bg-oxford-blue text-orange-web fixed right-0 bottom-4 z-50 border md:right-3 md:bottom-5">
               <FaUserCircle className="text-orange-web h-8 w-8" />
               <div className="ml-1 text-sm font-bold text-white">
                 {toast.message}
